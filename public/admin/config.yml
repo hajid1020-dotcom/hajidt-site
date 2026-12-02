@@ -1,0 +1,130 @@
+backend:
+  name: github
+  repo: hajid1020-dotcom/hajidt-site
+  branch: main
+  base_url: https://hajidt-site.vercel.app
+  auth_endpoint: api/auth
+media_folder: public/uploads
+public_folder: /uploads
+locale: en
+collections:
+  - name: blog
+    label: Blog posts
+    label_singular: Blog post
+    folder: content/blog
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: "Short summary (shown on the blog list)", name: "excerpt", widget: "text" }
+      - { label: "Post text (leave a blank line between paragraphs)", name: "body", widget: "text" }
+  - name: pages
+    label: Website text
+    files:
+      - label: "Home page text"
+        name: home
+        file: content/home.json
+        fields:
+          - label: "Top section (hero)"
+            name: "hero"
+            widget: object
+            fields:
+              - { label: "Main heading", name: "h1", widget: "string" }
+              - { label: "Sub heading", name: "sub", widget: "string" }
+              - { label: "Paragraph 1", name: "p1", widget: "text" }
+              - { label: "Paragraph 2", name: "p2", widget: "text" }
+          - label: "Introduction"
+            name: "intro"
+            widget: object
+            fields:
+              - { label: "Heading", name: "h", widget: "string" }
+              - { label: "Paragraphs", name: "ps", widget: "list", field: { label: "Item", name: "i", widget: "text" } }
+              - { label: "Button text", name: "btn", widget: "string" }
+          - label: "Services section"
+            name: "serv"
+            widget: object
+            fields:
+              - { label: "Heading", name: "h", widget: "string" }
+              - { label: "Intro text", name: "p", widget: "text" }
+              - label: "Services"
+                name: "items"
+                widget: list
+                fields:
+                  - { label: "Title", name: "t", widget: "string" }
+                  - { label: "Lead line", name: "lead", widget: "text" }
+                  - { label: "Paragraphs", name: "ps", widget: "list", field: { label: "Paragraph", name: "p", widget: "text" } }
+          - label: "Why work with me"
+            name: "why"
+            widget: object
+            fields:
+              - { label: "Small label", name: "k", widget: "string" }
+              - { label: "Heading", name: "h", widget: "string" }
+              - { label: "Paragraphs", name: "ps", widget: "list", field: { label: "Item", name: "i", widget: "text" } }
+              - label: "Reasons"
+                name: "items"
+                widget: list
+                fields:
+                  - { label: "Title", name: "t", widget: "string" }
+                  - { label: "Text", name: "d", widget: "text" }
+          - label: "Who I work with"
+            name: "who"
+            widget: object
+            fields:
+              - { label: "Small label", name: "k", widget: "string" }
+              - { label: "Heading", name: "h", widget: "string" }
+              - { label: "Intro text", name: "p", widget: "text" }
+              - { label: "List heading", name: "lh", widget: "string" }
+              - { label: "List", name: "li", widget: "list", field: { label: "Item", name: "i", widget: "text" } }
+              - { label: "Closing text", name: "end", widget: "text" }
+          - label: "Working process"
+            name: "process"
+            widget: object
+            fields:
+              - { label: "Small label", name: "k", widget: "string" }
+              - { label: "Heading", name: "h", widget: "string" }
+              - label: "Steps"
+                name: "steps"
+                widget: list
+                fields:
+                  - { label: "Title", name: "t", widget: "string" }
+                  - { label: "Text", name: "d", widget: "text" }
+          - label: "Local section"
+            name: "local"
+            widget: object
+            fields:
+              - { label: "Heading", name: "h", widget: "string" }
+              - { label: "Paragraphs", name: "ps", widget: "list", field: { label: "Item", name: "i", widget: "text" } }
+          - label: "Closing call-to-action"
+            name: "cta"
+            widget: object
+            fields:
+              - { label: "Heading", name: "h", widget: "string" }
+              - { label: "Paragraphs", name: "ps", widget: "list", field: { label: "Item", name: "i", widget: "text" } }
+          - label: "Footer"
+            name: "foot"
+            widget: object
+            fields:
+              - { label: "Brand name", name: "brand", widget: "string" }
+              - { label: "Line 1", name: "line", widget: "text" }
+              - { label: "Line 2", name: "tag", widget: "text" }
+              - { label: "Areas", name: "areas", widget: "string" }
+              - { label: "Copyright", name: "copy", widget: "string" }
+      - label: "Services list and FAQ"
+        name: services
+        file: content/services.json
+        fields:
+          - label: "Services (short cards)"
+            name: "services"
+            widget: list
+            fields:
+              - { label: "Title", name: "t", widget: "string" }
+              - { label: "Text", name: "d", widget: "text" }
+          - label: "FAQ"
+            name: "faq"
+            widget: list
+            fields:
+              - { label: "Question", name: "q", widget: "string" }
+              - { label: "Answer", name: "a", widget: "text" }
