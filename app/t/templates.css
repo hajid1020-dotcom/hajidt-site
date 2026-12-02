@@ -22,3 +22,10 @@
 @keyframes trise{to{opacity:1;transform:none}}
 @keyframes tfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-28px)}}
 @media(prefers-reduced-motion:reduce){.tp *{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
+html[data-mode="dark"]{color-scheme:dark}
+html[data-mode="dark"] .tp[data-t="3"]{--bg:#06120e;--fg:#e9fff8;--mut:rgba(233,255,248,.74);--a:#2ee6b8;--b:#6ff2cf;--g1:rgba(46,230,184,.32);--g2:rgba(70,150,255,.24);--gl1:rgba(255,255,255,.1);--gl2:rgba(255,255,255,.03);--bd:rgba(255,255,255,.16);--sh:rgba(0,0,0,.4);--btn:#03221b}
+.tp .tg{cursor:pointer;transition:transform .2s}.tp .tg:hover{transform:scale(1.08)}
+.tp .tg-sun{display:none}
+html[data-mode="dark"] .tp .tg-sun{display:block}
+html[data-mode="dark"] .tp .tg-moon{display:none}
+html[data-mode="dark"] .tp[data-t="3"] .nl.on{color:var(--fg)}
