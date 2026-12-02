@@ -5,10 +5,7 @@
 }
 html { scroll-behavior: smooth; }
 body { background: #070b1a; color: #e8ecff; }
-.bg-orbs::before, .bg-orbs::after { content: ""; position: fixed; z-index: -1; border-radius: 9999px; filter: blur(90px); opacity: .55; pointer-events: none; }
-.bg-orbs::before { width: 420px; height: 420px; background: #3b5bff; top: -120px; left: -100px; animation: float 14s ease-in-out infinite; }
-.bg-orbs::after { width: 380px; height: 380px; background: #a63bff; bottom: -120px; right: -80px; animation: float 17s ease-in-out infinite reverse; }
-@keyframes float { 0%,100% { transform: translate(0,0) } 50% { transform: translate(40px,30px) } }
+body { background: radial-gradient(600px 600px at 0% 0%, rgba(59,91,255,.45), transparent 70%), radial-gradient(560px 560px at 100% 100%, rgba(166,59,255,.4), transparent 70%), #070b1a; background-attachment: fixed; }
 .glass { background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.04)); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); box-shadow: 0 8px 32px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25); }
 .glow-btn { background: linear-gradient(135deg,#4f6bff,#9b4dff); box-shadow: 0 0 24px rgba(99,102,255,.55); animation: pulse 3s ease-in-out infinite; transition: transform .2s; }
 .glow-btn:hover { transform: translateY(-2px) scale(1.03); }
