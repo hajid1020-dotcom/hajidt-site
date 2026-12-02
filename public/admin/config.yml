@@ -128,3 +128,24 @@ collections:
             fields:
               - { label: "Question", name: "q", widget: "string" }
               - { label: "Answer", name: "a", widget: "text" }
+      - label: "About and Contact page text"
+        name: pages_text
+        file: content/pages.json
+        fields:
+          - label: "About page"
+            name: "about"
+            widget: object
+            fields:
+              - { label: "Heading", name: "h", widget: "string" }
+              - { label: "Paragraphs", name: "ps", widget: "list", field: { label: "Paragraph", name: "p", widget: "text" } }
+              - { label: "Button text", name: "btn", widget: "string" }
+          - label: "Contact page"
+            name: "contact"
+            widget: object
+            fields:
+              - { label: "Heading", name: "h", widget: "string" }
+              - { label: "WhatsApp box title", name: "wa_title", widget: "string" }
+              - { label: "WhatsApp button", name: "wa_btn", widget: "string" }
+              - { label: "Email box title", name: "mail_title", widget: "string" }
+              - { label: "Email button", name: "mail_btn", widget: "string" }
+              - { label: "Questions heading", name: "faq_h", widget: "string" }
