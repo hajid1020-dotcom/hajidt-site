@@ -13,6 +13,7 @@ const META = {
   contact: [`Contact ${SITE.name} | Freelance Digital Marketer in ${SITE.district}`, `Searching for the ${KW2}? Message ${SITE.name} on WhatsApp +91 77364 60793 or email ${SITE.email}.`],
 };
 import "../../templates.css";
+import ThemeToggle from "../../ThemeToggle";
 import { HERO, INTRO, SERV, WHY, WHO, PROCESS, LOCAL, CTA, FOOT } from "../../../../lib/home";
 
 const THEMES = { 1: "Aurora Glass", 2: "Sunset Glass", 3: "Mint Light Glass", 4: "Neon Black", 5: "Ocean Gradient" };
@@ -99,8 +100,8 @@ export default async function Page({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <header className="gl sticky top-3 z-20 mx-3 mt-3 flex max-w-5xl items-center justify-between rounded-full px-4 py-2.5 sm:mx-auto sm:px-5">
         <Link href={base || "/"} className="gt whitespace-nowrap text-base font-extrabold sm:text-lg">{SITE.name}</Link>
-        <nav className="hidden gap-1 sm:flex">{PAGES.map((x) => (<Link key={x} href={x ? `${base}/${x}` : base || "/"} className={`nl ${x === p ? "on" : ""}`}>{LABEL[x]}</Link>))}</nav>
-        <details className="relative sm:hidden"><summary className="gl rounded-full px-4 py-1.5 text-sm">Menu</summary><div className="gl absolute right-0 top-11 flex w-44 flex-col rounded-2xl p-2">{PAGES.map((x) => (<Link key={x} href={x ? `${base}/${x}` : base || "/"} className="nl py-2">{LABEL[x]}</Link>))}</div></details>
+        <div className="flex items-center gap-2"><nav className="hidden gap-1 sm:flex">{PAGES.map((x) => (<Link key={x} href={x ? `${base}/${x}` : base || "/"} className={`nl ${x === p ? "on" : ""}`}>{LABEL[x]}</Link>))}</nav>{t === PRIMARY && <ThemeToggle />}
+        <details className="relative sm:hidden"><summary className="gl rounded-full px-4 py-1.5 text-sm">Menu</summary><div className="gl absolute right-0 top-11 flex w-44 flex-col rounded-2xl p-2">{PAGES.map((x) => (<Link key={x} href={x ? `${base}/${x}` : base || "/"} className="nl py-2">{LABEL[x]}</Link>))}</div></details></div>
       </header>
       <main className="mx-auto max-w-5xl px-5 pb-16">
         {p === "" && (<><Hero t={t} /><HomeBody base={base} faq={FAQ.slice(0, 6)} /></>)}
