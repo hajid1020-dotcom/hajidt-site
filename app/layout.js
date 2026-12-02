@@ -11,5 +11,5 @@ export const metadata = {
 };
 export const viewport = { themeColor: "#070b1a" };
 export default function Root({ children }) {
-  return (<html lang="en" className={jakarta.variable}><body className="font-sans bg-orbs antialiased">{children}</body></html>);
+  return (<html lang="en" className={jakarta.variable}><body className="font-sans antialiased">{children}</body></html>);
 }
