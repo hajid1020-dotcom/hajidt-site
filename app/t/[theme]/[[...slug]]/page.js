@@ -1,0 +1,93 @@
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { SITE, SERVICES, FAQ } from "../../../../lib/site";
+const PRIMARY = 3;
+const KW1 = "best freelance digital marketer in Perinthalmanna";
+const KW2 = "best freelance digital marketer in Malappuram";
+const META = {
+  "": [`Best Freelance Digital Marketer in ${SITE.city} | ${SITE.name}`, `Looking for the ${KW1}? ${SITE.name} offers SEO, social media marketing, video editing, website development and offline marketing for businesses in ${SITE.city} and ${SITE.district}.`],
+  services: [`Digital Marketing Services in ${SITE.city} & ${SITE.district} | ${SITE.name}`, `SEO, social media marketing, video editing, website development and offline marketing from a freelance digital marketer in ${SITE.city}, ${SITE.district}.`],
+  about: [`About ${SITE.name} | Freelance Digital Marketer in ${SITE.city}`, `${SITE.name} is a freelance digital marketer in ${SITE.city}, ${SITE.district}, with 6 months of experience in SEO, video editing, social marketing and websites.`],
+  blog: [`Blog | Digital Marketing in ${SITE.city} | ${SITE.name}`, `Digital marketing notes for local businesses in ${SITE.city} and ${SITE.district} by ${SITE.name}.`],
+  contact: [`Contact ${SITE.name} | Freelance Digital Marketer in ${SITE.district}`, `Searching for the ${KW2}? Message ${SITE.name} on WhatsApp +91 77364 60793 or email ${SITE.email}.`],
+};
+import "../../templates.css";
+
+const THEMES = { 1: "Aurora Glass", 2: "Sunset Glass", 3: "Mint Light Glass", 4: "Neon Black", 5: "Ocean Gradient" };
+const PAGES = ["", "services", "about", "blog", "contact"];
+const LABEL = { "": "Home", services: "Services", about: "About Me", blog: "Blog", contact: "Contact" };
+const wa = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hi Hajid, I found your website and need help with digital marketing.")}`;
+
+export function generateStaticParams() {
+  return Object.keys(THEMES).flatMap((t) => PAGES.map((p) => ({ theme: t, slug: p ? [p] : [] })));
+}
+export async function generateMetadata({ params }) {
+  const { theme, slug } = await params;
+  const p = (slug && slug[0]) || "";
+  const m = META[p] || META[""];
+  const path = Number(theme) === PRIMARY ? (p ? `/${p}` : "/") : `/t/${theme}${p ? `/${p}` : ""}`;
+  return { title: m[0], description: m[1], alternates: { canonical: `${SITE.url}${Number(theme) === PRIMARY ? (p ? `/${p}` : "") : path}` }, openGraph: { title: m[0], description: m[1], url: `${SITE.url}${path}`, type: "website" }, robots: Number(theme) === PRIMARY ? undefined : { index: false } };
+}
+
+function Hero({ t }) {
+  const photo = (
+    <div className="rise d3 relative mx-auto w-56 md:w-72">
+      <Image src="/hajid.jpg" alt={SITE.name} width={600} height={600} priority className="ph aspect-square w-full rounded-full object-cover" />
+    </div>
+  );
+  const text = (
+    <div>
+      <p className="rise gl mb-4 inline-block rounded-full px-4 py-1 text-sm">{SITE.city}, {SITE.district}</p>
+      <h1 className={`rise d1 font-extrabold leading-tight ${t === 4 ? "break-words text-3xl uppercase tracking-tight sm:text-5xl md:text-6xl" : "text-4xl md:text-6xl"}`}>Looking for the best freelance <span className="gt">digital marketer</span> in {SITE.city}?</h1>
+      <p className="rise d2 mut mt-5 max-w-xl text-lg">I'm {SITE.name}, a freelance digital marketer in {SITE.city}. I help local businesses in {SITE.city} and {SITE.district} get found on Google, grow on social media and turn visitors into customers.</p>
+      <div className="rise d3 mt-8 flex flex-wrap gap-3"><a className="btn" href={wa}>Chat on WhatsApp</a><Link className="gl rounded-full px-6 py-3 font-semibold" href={`${t === PRIMARY ? "" : `/t/${t}`}/services`}>Explore services</Link></div>
+    </div>
+  );
+  if (t === 1 || t === 3) return (<section className="relative py-16 text-center md:py-24"><div className="orb -z-0 left-1/2 top-10 h-56 w-56"/><div className="relative flex flex-col items-center gap-8">{photo}<div className="flex flex-col items-center [&_div]:justify-center">{text}</div></div></section>);
+  if (t === 2) return (<section className="grid items-center gap-10 py-16 md:grid-cols-[1fr_1.3fr] md:py-24">{photo}{text}</section>);
+  if (t === 4) return (<section className="grid gap-4 py-14 md:grid-cols-3"><div className="gl rounded-3xl p-8 md:col-span-2">{text}</div><div className="gl flex items-center rounded-3xl p-6">{photo}</div><div className="gl rounded-3xl p-6"><b className="gt text-4xl">6</b><p className="mut mt-1">months of hands-on experience</p></div><div className="gl rounded-3xl p-6 md:col-span-2"><p className="mut">Services: SEO, video editing, social marketing, website development, freelancing and offline marketing.</p></div></section>);
+  return (<section className="grid items-center gap-10 py-16 md:grid-cols-[1.3fr_1fr] md:py-24">{text}<div className="gl card relative rounded-3xl p-6 text-center">{photo}<a className="btn mt-6" href={wa}>WhatsApp me</a><p className="mut mt-3 text-sm">{SITE.city}, {SITE.district}</p></div></section>);
+}
+
+function Services({ t, limit }) {
+  const list = limit ? SERVICES.slice(0, limit) : SERVICES;
+  if (t === 5) return (<div className="flex flex-col gap-4">{list.map((s, i) => (<div key={s.t} className={`gl card rise d${(i % 4) + 1} flex flex-col gap-1 rounded-3xl p-6 md:flex-row md:items-center md:gap-8`}><h3 className="gt text-xl font-bold md:w-64">{s.t}</h3><p className="mut">{s.d}</p></div>))}</div>);
+  const cols = t === 4 ? "md:grid-cols-3 auto-rows-fr" : "md:grid-cols-3";
+  return (<div className={`grid gap-4 sm:grid-cols-2 ${cols}`}>{list.map((s, i) => (<div key={s.t} className={`gl card rise d${(i % 4) + 1} rounded-3xl p-6 ${t === 4 && i === 0 ? "md:col-span-2" : ""}`}><span className="gt text-sm font-bold">0{i + 1}</span><h3 className="mt-2 text-xl font-bold">{s.t}</h3><p className="mut mt-2 text-sm">{s.d}</p></div>))}</div>);
+}
+
+function Head({ k, children }) {
+  return (<div className="rise mb-8"><p className="gt text-sm font-bold uppercase tracking-widest">{k}</p><h2 className="mt-2 text-3xl font-extrabold md:text-4xl">{children}</h2></div>);
+}
+
+export default async function Page({ params }) {
+  const { theme, slug } = await params;
+  const t = Number(theme);
+  const p = (slug && slug[0]) || "";
+  if (!THEMES[t] || !PAGES.includes(p) || (slug && slug.length > 1)) notFound();
+  const base = t === PRIMARY ? "" : `/t/${t}`;
+  const ld = [
+    { "@context": "https://schema.org", "@type": "ProfessionalService", name: `${SITE.name} - Freelance Digital Marketer`, url: SITE.url, image: `${SITE.url}/hajid.jpg`, telephone: `+${SITE.whatsapp}`, email: SITE.email, description: `Freelance digital marketer in ${SITE.city}, ${SITE.district}: SEO, social media marketing, video editing, website development and offline marketing.`, areaServed: [SITE.city, SITE.district], address: { "@type": "PostalAddress", addressLocality: SITE.city, addressRegion: "Kerala", addressCountry: "IN" }, serviceType: SERVICES.map((s) => s.t), keywords: `${KW1}, ${KW2}` },
+    { "@context": "https://schema.org", "@type": "Person", name: SITE.name, jobTitle: "Freelance Digital Marketer", url: SITE.url, image: `${SITE.url}/hajid.jpg`, homeLocation: { "@type": "Place", name: `${SITE.city}, ${SITE.district}, Kerala` } },
+    ...(p === "contact" ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] : []),
+  ];
+  return (
+    <div className="tp" data-t={t}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <header className="gl sticky top-3 z-20 mx-3 mt-3 flex max-w-5xl items-center justify-between rounded-full px-4 py-2.5 sm:mx-auto sm:px-5">
+        <Link href={base || "/"} className="gt whitespace-nowrap text-base font-extrabold sm:text-lg">{SITE.name}</Link>
+        <nav className="hidden gap-1 sm:flex">{PAGES.map((x) => (<Link key={x} href={x ? `${base}/${x}` : base || "/"} className={`nl ${x === p ? "on" : ""}`}>{LABEL[x]}</Link>))}</nav>
+        <details className="relative sm:hidden"><summary className="gl rounded-full px-4 py-1.5 text-sm">Menu</summary><div className="gl absolute right-0 top-11 flex w-44 flex-col rounded-2xl p-2">{PAGES.map((x) => (<Link key={x} href={x ? `${base}/${x}` : base || "/"} className="nl py-2">{LABEL[x]}</Link>))}</div></details>
+      </header>
+      <main className="mx-auto max-w-5xl px-5 pb-16">
+        {p === "" && (<><Hero t={t} /><section className="py-8"><Head k="Services">Digital marketing services in {SITE.city} and {SITE.district}</Head><Services t={t} limit={3} /><div className="mt-6"><Link className="btn" href={`${base}/services`}>See all services</Link></div></section></>)}
+        {p === "services" && (<section className="py-14"><Head k="Services">Freelance digital marketing services for {SITE.city} and {SITE.district} businesses</Head><Services t={t} /></section>)}
+        {p === "about" && (<section className="grid items-center gap-10 py-14 md:grid-cols-[1fr_1.4fr]"><div className="rise relative mx-auto w-56 md:w-72"><Image src="/hajid.jpg" alt={SITE.name} width={600} height={600} className="ph aspect-square w-full rounded-full object-cover" /></div><div className="rise d2"><Head k="About me">I'm {SITE.name}, a freelance digital marketer in {SITE.city}</Head><p className="mut text-lg">I'm a freelance digital marketer in {SITE.city}, {SITE.district}, with 6 months of experience in SEO, video editing, social marketing, website development, freelancing and offline marketing.</p><p className="mut mt-4 text-sm">[More about me: placeholder until the owner sends his text.]</p><a className="btn mt-6" href={wa}>Chat on WhatsApp</a></div></section>)}
+        {p === "blog" && (<section className="py-14"><Head k="Blog">Digital marketing notes for local businesses in {SITE.district}</Head><div className="grid gap-4 md:grid-cols-3">{[1, 2, 3].map((n) => (<article key={n} className={`gl card rise d${n} rounded-3xl p-6`}><div className="gl mb-4 h-28 rounded-2xl"/><h3 className="text-lg font-bold">Blog post {n}</h3><p className="mut mt-2 text-sm">[Placeholder. Posts will be added by the owner.]</p></article>))}</div></section>)}
+        {p === "contact" && (<section className="py-14"><Head k="Contact">Looking for the best freelance digital marketer in {SITE.district}? Let's talk</Head><div className="grid gap-4 md:grid-cols-2"><div className="gl card rise d1 rounded-3xl p-6"><h3 className="font-bold">WhatsApp</h3><p className="mut mt-2">+91 77364 60793</p><a className="btn mt-5" href={wa}>Chat on WhatsApp</a></div><div className="gl card rise d2 rounded-3xl p-6"><h3 className="font-bold">Email</h3><p className="mut mt-2">{SITE.email}</p><a className="btn mt-5" href={`mailto:${SITE.email}`}>Send an email</a></div></div><div className="mt-10"><Head k="FAQ">Common questions</Head><div className="flex flex-col gap-3">{FAQ.map((f) => (<details key={f.q} className="gl rounded-2xl p-4"><summary className="font-semibold">{f.q}</summary><p className="mut mt-2 text-sm">{f.a}</p></details>))}</div></div></section>)}
+      </main>
+      <footer className="mut px-5 pb-10 text-center text-sm">{SITE.name} · Freelance digital marketer in {SITE.city}, {SITE.district}{t !== PRIMARY && <> · Template {t}: {THEMES[t]}</>}</footer>
+    </div>
+  );
+                                                                                                                                     }
