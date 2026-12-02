@@ -14,6 +14,7 @@ const META = {
 };
 import "../../templates.css";
 import { getPosts, fmtDate } from "../../../../lib/blog";
+import PG from "../../../../content/pages.json";
 import ThemeToggle from "../../ThemeToggle";
 import { HERO, INTRO, SERV, WHY, WHO, PROCESS, LOCAL, CTA, FOOT } from "../../../../lib/home";
 
@@ -30,13 +31,20 @@ export async function generateMetadata({ params }) {
   const p = (slug && slug[0]) || "";
   const m = META[p] || META[""];
   const path = Number(theme) === PRIMARY ? (p ? `/${p}` : "/") : `/t/${theme}${p ? `/${p}` : ""}`;
-  return { title: m[0], description: m[1], alternates: { canonical: `${SITE.url}${Number(theme) === PRIMARY ? (p ? `/${p}` : "") : path}` }, openGraph: { title: m[0], description: m[1], url: `${SITE.url}${path}`, type: "website" }, robots: Number(theme) === PRIMARY ? undefined : { index: false } };
+  const url = `${SITE.url}${Number(theme) === PRIMARY ? (p ? `/${p}` : "") : path}`;
+  return {
+    title: m[0], description: m[1],
+    alternates: { canonical: url, languages: { "en-IN": url } },
+    openGraph: { title: m[0], description: m[1], url: `${SITE.url}${path === "/" ? "" : path}`, type: "website", images: [{ url: `${SITE.url}/opengraph-image`, width: 1200, height: 630, alt: `${SITE.name} | Freelance Digital Marketer in ${SITE.city}` }], siteName: `${SITE.name} | Freelance Digital Marketer`, locale: "en_IN" },
+    twitter: { card: "summary_large_image", title: m[0], description: m[1], images: [`${SITE.url}/opengraph-image`] },
+    robots: Number(theme) === PRIMARY ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } } : { index: false },
+  };
 }
 
 function Hero({ t }) {
   const photo = (
     <div className="rise d3 relative mx-auto w-56 md:w-72">
-      <Image src="/hajid.jpg" alt={SITE.name} width={600} height={600} priority className="ph aspect-square w-full rounded-full object-cover" />
+      <Image src="/hajid.jpg" alt={`${SITE.name}, freelance digital marketer in ${SITE.city}, ${SITE.district}`} width={600} height={600} priority className="ph aspect-square w-full rounded-full object-cover" />
     </div>
   );
   const text = (
@@ -81,8 +89,9 @@ function HomeBody({ base, faq }) {
   </>);
 }
 
-function Head({ k, children }) {
-  return (<div className="rise mb-8"><p className="gt text-sm font-bold uppercase tracking-widest">{k}</p><h2 className="mt-2 text-3xl font-extrabold md:text-4xl">{children}</h2></div>);
+function Head({ k, children, h1 }) {
+  const H = h1 ? "h1" : "h2";
+  return (<div className="rise mb-8"><p className="gt text-sm font-bold uppercase tracking-widest">{k}</p><H className="mt-2 text-3xl font-extrabold md:text-4xl">{children}</H></div>);
 }
 
 export default async function Page({ params }) {
@@ -91,10 +100,14 @@ export default async function Page({ params }) {
   const p = (slug && slug[0]) || "";
   if (!THEMES[t] || !PAGES.includes(p) || (slug && slug.length > 1)) notFound();
   const base = t === PRIMARY ? "" : `/t/${t}`;
+  const ID = { biz: `${SITE.url}/#business`, person: `${SITE.url}/#person`, site: `${SITE.url}/#website` };
+  const crumbs = p ? [{ "@type": "ListItem", position: 1, name: "Home", item: SITE.url }, { "@type": "ListItem", position: 2, name: LABEL[p], item: `${SITE.url}/${p}` }] : null;
   const ld = [
-    { "@context": "https://schema.org", "@type": "ProfessionalService", name: `${SITE.name} - Freelance Digital Marketer`, url: SITE.url, image: `${SITE.url}/hajid.jpg`, telephone: `+${SITE.whatsapp}`, email: SITE.email, description: `Freelance digital marketer in ${SITE.city}, ${SITE.district}: SEO, social media marketing, video editing, website development and offline marketing.`, areaServed: [SITE.city, SITE.district], address: { "@type": "PostalAddress", addressLocality: SITE.city, addressRegion: "Kerala", addressCountry: "IN" }, serviceType: SERVICES.map((s) => s.t), keywords: `${KW1}, ${KW2}` },
-    { "@context": "https://schema.org", "@type": "Person", name: SITE.name, jobTitle: "Freelance Digital Marketer", url: SITE.url, sameAs: ["https://www.instagram.com/hajideeeh"], image: `${SITE.url}/hajid.jpg`, homeLocation: { "@type": "Place", name: `${SITE.city}, ${SITE.district}, Kerala` } },
-    ...(p === "contact" ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] : []),
+    { "@context": "https://schema.org", "@type": "ProfessionalService", "@id": ID.biz, name: `${SITE.name} - Freelance Digital Marketer`, url: SITE.url, image: `${SITE.url}/hajid.jpg`, logo: `${SITE.url}/hajid.jpg`, telephone: `+${SITE.whatsapp}`, email: SITE.email, description: `Freelance digital marketer in ${SITE.city}, ${SITE.district}: SEO, social media marketing, video editing, website development and offline marketing.`, areaServed: [{ "@type": "City", name: SITE.city }, { "@type": "AdministrativeArea", name: SITE.district }], address: { "@type": "PostalAddress", addressLocality: SITE.city, addressRegion: "Kerala", addressCountry: "IN" }, serviceType: SERVICES.map((s) => s.t), knowsAbout: ["SEO", "Local SEO", "Social media marketing", "Google Ads", "Website development", "Video editing"], founder: { "@id": ID.person }, sameAs: ["https://www.instagram.com/hajideeeh"], contactPoint: { "@type": "ContactPoint", telephone: `+${SITE.whatsapp}`, email: SITE.email, contactType: "customer service", availableLanguage: ["English", "Malayalam"] }, keywords: `${KW1}, ${KW2}` },
+    { "@context": "https://schema.org", "@type": "Person", "@id": ID.person, name: SITE.name, jobTitle: "Freelance Digital Marketer", url: SITE.url, image: `${SITE.url}/hajid.jpg`, email: SITE.email, telephone: `+${SITE.whatsapp}`, sameAs: ["https://www.instagram.com/hajideeeh"], worksFor: { "@id": ID.biz }, homeLocation: { "@type": "Place", name: `${SITE.city}, ${SITE.district}, Kerala` } },
+    { "@context": "https://schema.org", "@type": "WebSite", "@id": ID.site, url: SITE.url, name: `${SITE.name} | Freelance Digital Marketer in ${SITE.city}`, inLanguage: "en-IN", publisher: { "@id": ID.biz } },
+    ...(crumbs ? [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs }] : []),
+    ...(p === "contact" || p === "" ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: (p === "" ? FAQ.slice(0, 6) : FAQ).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] : []),
   ];
   return (
     <div className="tp" data-t={t}>
@@ -106,10 +119,10 @@ export default async function Page({ params }) {
       </header>
       <main className="mx-auto max-w-5xl px-5 pb-16">
         {p === "" && (<><Hero t={t} /><HomeBody base={base} faq={FAQ.slice(0, 6)} /></>)}
-        {p === "services" && (<section className="py-14"><Head k="Services">Digital marketing services in {SITE.city} and {SITE.district}</Head><p className="mut rise mb-6 max-w-3xl">{SERV.p}</p><ServiceDetail /><Cta base={base} /></section>)}
-        {p === "about" && (<section className="grid items-center gap-10 py-14 md:grid-cols-[1fr_1.4fr]"><div className="rise relative mx-auto w-56 md:w-72"><Image src="/hajid.jpg" alt={SITE.name} width={600} height={600} className="ph aspect-square w-full rounded-full object-cover" /></div><div className="rise d2"><Head k="About me">I'm {SITE.name}, a freelance digital marketer in {SITE.city}</Head><p className="mut text-lg">I'm a freelance digital marketer in {SITE.city}, {SITE.district}, with 6 months of experience in SEO, video editing, social marketing, website development, freelancing and offline marketing.</p><p className="mut mt-4 text-sm">[More about me: placeholder until the owner sends his text.]</p><a className="btn mt-6" href={wa}>Chat on WhatsApp</a></div></section>)}
-        {p === "blog" && (<section className="py-14"><Head k="Blog">Digital marketing notes for local businesses in {SITE.district}</Head>{getPosts().length === 0 ? (<p className="mut">New posts are coming soon.</p>) : (<div className="grid gap-4 md:grid-cols-2">{getPosts().map((post, n) => (<article key={post.slug} className={`gl card rise d${(n % 3) + 1} rounded-3xl p-6`}>{post.date && <p className="mut text-sm">{fmtDate(post.date)}</p>}<h3 className="mt-1 text-xl font-bold">{post.title}</h3>{post.excerpt && <p className="mut mt-2 text-sm">{post.excerpt}</p>}{post.body && (<details className="mt-3"><summary className="gt cursor-pointer font-semibold">Read the post</summary><div className="mut mt-3 space-y-3">{post.body.split(/\n\s*\n/).map((para, i) => (<p key={i}>{para}</p>))}</div></details>)}</article>))}</div>)}</section>)}
-        {p === "contact" && (<section className="py-14"><Head k="Contact">Looking for the best freelance digital marketer in {SITE.district}? Let's talk</Head><div className="grid gap-4 md:grid-cols-2"><div className="gl card rise d1 rounded-3xl p-6"><h3 className="font-bold">WhatsApp</h3><p className="mut mt-2">+91 77364 60793</p><a className="btn mt-5" href={wa}>Chat on WhatsApp</a></div><div className="gl card rise d2 rounded-3xl p-6"><h3 className="font-bold">Email</h3><p className="mut mt-2">{SITE.email}</p><a className="btn mt-5" href={`mailto:${SITE.email}`}>Send an email</a></div></div><div className="mt-10"><Head k="FAQ">Common questions</Head><div className="flex flex-col gap-3">{FAQ.map((f) => (<details key={f.q} className="gl rounded-2xl p-4"><summary className="font-semibold">{f.q}</summary><p className="mut mt-2 text-sm">{f.a}</p></details>))}</div></div></section>)}
+        {p === "services" && (<section className="py-14"><Head h1 k="Services">Digital marketing services in {SITE.city} and {SITE.district}</Head><p className="mut rise mb-6 max-w-3xl">{SERV.p}</p><ServiceDetail /><Cta base={base} /></section>)}
+        {p === "about" && (<section className="grid items-center gap-10 py-14 md:grid-cols-[1fr_1.4fr]"><div className="rise relative mx-auto w-56 md:w-72"><Image src="/hajid.jpg" alt={`${SITE.name}, freelance digital marketer in ${SITE.city}, ${SITE.district}`} width={600} height={600} className="ph aspect-square w-full rounded-full object-cover" /></div><div className="rise d2"><Head h1 k="About me">{PG.about.h}</Head>{PG.about.ps.map((x, i) => (<p key={i} className={`mut ${i === 0 ? "text-lg" : "mt-4"}`}>{x}</p>))}<a className="btn mt-6" href={wa}>{PG.about.btn}</a></div></section>)}
+        {p === "blog" && (<section className="py-14"><Head h1 k="Blog">Digital marketing notes for local businesses in {SITE.district}</Head>{getPosts().length === 0 ? (<p className="mut">New posts are coming soon.</p>) : (<div className="grid gap-4 md:grid-cols-2">{getPosts().map((post, n) => (<article key={post.slug} className={`gl card rise d${(n % 3) + 1} rounded-3xl p-6`}>{post.date && <p className="mut text-sm">{fmtDate(post.date)}</p>}<h3 className="mt-1 text-xl font-bold">{post.title}</h3>{post.excerpt && <p className="mut mt-2 text-sm">{post.excerpt}</p>}{post.body && (<details className="mt-3"><summary className="gt cursor-pointer font-semibold">Read the post</summary><div className="mut mt-3 space-y-3">{post.body.split(/\n\s*\n/).map((para, i) => (<p key={i}>{para}</p>))}</div></details>)}</article>))}</div>)}</section>)}
+        {p === "contact" && (<section className="py-14"><Head h1 k="Contact">{PG.contact.h}</Head><div className="grid gap-4 md:grid-cols-2"><div className="gl card rise d1 rounded-3xl p-6"><h3 className="font-bold">{PG.contact.wa_title}</h3><p className="mut mt-2">+91 77364 60793</p><a className="btn mt-5" href={wa}>{PG.contact.wa_btn}</a></div><div className="gl card rise d2 rounded-3xl p-6"><h3 className="font-bold">{PG.contact.mail_title}</h3><p className="mut mt-2">{SITE.email}</p><a className="btn mt-5" href={`mailto:${SITE.email}`}>{PG.contact.mail_btn}</a></div></div><div className="mt-10"><Head k="FAQ">{PG.contact.faq_h}</Head><div className="flex flex-col gap-3">{FAQ.map((f) => (<details key={f.q} className="gl rounded-2xl p-4"><summary className="font-semibold">{f.q}</summary><p className="mut mt-2 text-sm">{f.a}</p></details>))}</div></div></section>)}
       </main>
       <footer className="mx-auto max-w-5xl px-5 pb-10"><div className="gl grid gap-6 rounded-3xl p-6 text-sm md:grid-cols-3"><div><b className="gt text-lg">{FOOT.brand}</b><p className="mut mt-2">{FOOT.line}</p><p className="mut mt-2">{FOOT.tag}</p></div><div><b>Quick Links</b><div className="mut mt-2 flex flex-col gap-1">{PAGES.map((x) => (<Link key={x} href={x ? `${base}/${x}` : base || "/"}>{LABEL[x]}</Link>))}</div></div><div><b>Service Areas</b><p className="mut mt-2">{FOOT.areas}</p><b className="mt-4 block">Contact</b><div className="mut mt-2 flex flex-col gap-1"><a href={wa}>WhatsApp</a><a href={`mailto:${SITE.email}`}>Email</a><a href="https://www.instagram.com/hajideeeh" target="_blank" rel="noopener noreferrer">Instagram</a></div></div></div><p className="mut mt-4 text-center text-xs">{FOOT.copy}{t !== PRIMARY && ` Template ${t}: ${THEMES[t]}`}</p></footer>
     </div>
