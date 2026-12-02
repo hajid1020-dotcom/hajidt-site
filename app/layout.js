@@ -9,7 +9,7 @@ export const metadata = {
   alternates: { canonical: "/" },
   openGraph: { title: `Freelance Digital Marketing in ${SITE.city}`, description: "SEO, social media, video editing and websites for businesses in Malappuram.", url: SITE.url, type: "website" },
 };
-export const viewport = { themeColor: "#eefbf6" };
+export const viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#eefbf6" }, { media: "(prefers-color-scheme: dark)", color: "#06120e" }] };
 export default function Root({ children }) {
-  return (<html lang="en" className={jakarta.variable}><body className="font-sans antialiased">{children}</body></html>);
+  return (<html lang="en" className={jakarta.variable} suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: `try{var m=localStorage.getItem("mode");if(m!=="light"&&m!=="dark"){m=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.mode=m}catch(e){}` }} /></head><body className="font-sans antialiased">{children}</body></html>);
 }
