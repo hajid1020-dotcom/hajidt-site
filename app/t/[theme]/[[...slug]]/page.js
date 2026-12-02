@@ -13,6 +13,7 @@ const META = {
   contact: [`Contact ${SITE.name} | Freelance Digital Marketer in ${SITE.district}`, `Searching for the ${KW2}? Message ${SITE.name} on WhatsApp +91 77364 60793 or email ${SITE.email}.`],
 };
 import "../../templates.css";
+import { HERO, INTRO, SERV, WHY, WHO, PROCESS, LOCAL, CTA, FOOT } from "../../../../lib/home";
 
 const THEMES = { 1: "Aurora Glass", 2: "Sunset Glass", 3: "Mint Light Glass", 4: "Neon Black", 5: "Ocean Gradient" };
 const PAGES = ["", "services", "about", "blog", "contact"];
@@ -39,12 +40,14 @@ function Hero({ t }) {
   const text = (
     <div>
       <p className="rise gl mb-4 inline-block rounded-full px-4 py-1 text-sm">{SITE.city}, {SITE.district}</p>
-      <h1 className={`rise d1 font-extrabold leading-tight ${t === 4 ? "break-words text-3xl uppercase tracking-tight sm:text-5xl md:text-6xl" : "text-4xl md:text-6xl"}`}>Looking for the best freelance <span className="gt">digital marketer</span> in {SITE.city}?</h1>
-      <p className="rise d2 mut mt-5 max-w-xl text-lg">I'm {SITE.name}, a freelance digital marketer in {SITE.city}. I help local businesses in {SITE.city} and {SITE.district} get found on Google, grow on social media and turn visitors into customers.</p>
-      <div className="rise d3 mt-8 flex flex-wrap gap-3"><a className="btn" href={wa}>Chat on WhatsApp</a><Link className="gl rounded-full px-6 py-3 font-semibold" href={`${t === PRIMARY ? "" : `/t/${t}`}/services`}>Explore services</Link></div>
+      <h1 className={`rise d1 font-extrabold leading-tight ${t === 4 ? "break-words text-3xl uppercase tracking-tight sm:text-5xl md:text-6xl" : "text-4xl md:text-6xl"}`}>{HERO.h1}</h1>
+      <h2 className="rise d1 gt mt-4 text-xl font-bold md:text-2xl">{HERO.sub}</h2>
+      <p className="rise d2 mut mt-4 max-w-xl text-lg">{HERO.p1}</p>
+      <p className="rise d2 mut mt-3 max-w-xl">{HERO.p2}</p>
+      <div className="rise d3 mt-8 flex flex-wrap gap-3"><a className="btn" href={wa}>Chat on WhatsApp</a><Link className="gl rounded-full px-6 py-3 font-semibold" href={`${t === PRIMARY ? "" : `/t/${t}`}/services`}>Explore My Services</Link></div>
     </div>
   );
-  if (t === 1 || t === 3) return (<section className="relative py-16 text-center md:py-24"><div className="orb -z-0 left-1/2 top-10 h-56 w-56"/><div className="relative flex flex-col items-center gap-8">{photo}<div className="flex flex-col items-center [&_div]:justify-center">{text}</div></div></section>);
+  if (t === 1 || t === 3) return (<section className="relative py-16 text-center md:py-24"><div className="orb -z-0 left-1/2 top-10 h-56 w-56"/><div className="relative flex flex-col items-center gap-8">{photo}<div className="flex flex-col items-center text-center [&_p]:mx-auto [&_div]:justify-center">{text}</div></div></section>);
   if (t === 2) return (<section className="grid items-center gap-10 py-16 md:grid-cols-[1fr_1.3fr] md:py-24">{photo}{text}</section>);
   if (t === 4) return (<section className="grid gap-4 py-14 md:grid-cols-3"><div className="gl rounded-3xl p-8 md:col-span-2">{text}</div><div className="gl flex items-center rounded-3xl p-6">{photo}</div><div className="gl rounded-3xl p-6"><b className="gt text-4xl">6</b><p className="mut mt-1">months of hands-on experience</p></div><div className="gl rounded-3xl p-6 md:col-span-2"><p className="mut">Services: SEO, video editing, social marketing, website development, freelancing and offline marketing.</p></div></section>);
   return (<section className="grid items-center gap-10 py-16 md:grid-cols-[1.3fr_1fr] md:py-24">{text}<div className="gl card relative rounded-3xl p-6 text-center">{photo}<a className="btn mt-6" href={wa}>WhatsApp me</a><p className="mut mt-3 text-sm">{SITE.city}, {SITE.district}</p></div></section>);
@@ -55,6 +58,25 @@ function Services({ t, limit }) {
   if (t === 5) return (<div className="flex flex-col gap-4">{list.map((s, i) => (<div key={s.t} className={`gl card rise d${(i % 4) + 1} flex flex-col gap-1 rounded-3xl p-6 md:flex-row md:items-center md:gap-8`}><h3 className="gt text-xl font-bold md:w-64">{s.t}</h3><p className="mut">{s.d}</p></div>))}</div>);
   const cols = t === 4 ? "md:grid-cols-3 auto-rows-fr" : "md:grid-cols-3";
   return (<div className={`grid gap-4 sm:grid-cols-2 ${cols}`}>{list.map((s, i) => (<div key={s.t} className={`gl card rise d${(i % 4) + 1} rounded-3xl p-6 ${t === 4 && i === 0 ? "md:col-span-2" : ""}`}><span className="gt text-sm font-bold">0{i + 1}</span><h3 className="mt-2 text-xl font-bold">{s.t}</h3><p className="mut mt-2 text-sm">{s.d}</p></div>))}</div>);
+}
+
+function ServiceDetail() {
+  return (<div className="grid gap-4 md:grid-cols-2">{SERV.items.map((s, i) => (<article key={s.t} className={`gl card rise d${(i % 4) + 1} rounded-3xl p-6`}><span className="gt text-sm font-bold">0{i + 1}</span><h3 className="mt-1 text-xl font-bold">{s.t}</h3><p className="mt-2 font-semibold">{s.lead}</p>{s.ps.map((x) => (<p key={x} className="mut mt-2 text-sm">{x}</p>))}{s.li.length > 0 && (<><p className="mt-3 text-sm font-semibold">{s.lh}</p><ul className="mut mt-1 list-disc pl-5 text-sm">{s.li.map((x) => (<li key={x}>{x}</li>))}</ul></>)}</article>))}</div>);
+}
+function Cta({ base }) {
+  return (<section className="py-10"><div className="gl rise rounded-3xl p-8 text-center"><h2 className="text-3xl font-extrabold md:text-4xl">{CTA.h}</h2>{CTA.ps.map((x) => (<p key={x} className="mut mx-auto mt-3 max-w-2xl">{x}</p>))}<div className="mt-6 flex flex-wrap justify-center gap-3"><a className="btn" href={wa}>Chat on WhatsApp</a><Link className="gl rounded-full px-6 py-3 font-semibold" href={`${base}/services`}>View My Services</Link></div></div></section>);
+}
+function HomeBody({ base, faq }) {
+  return (<>
+    <section className="py-10"><Head k="Introduction">{INTRO.h}</Head><div className="gl rise rounded-3xl p-6 md:p-8">{INTRO.ps.map((x) => (<p key={x} className="mut mb-3 last:mb-0">{x}</p>))}<a className="btn mt-5" href={wa}>{INTRO.btn}</a></div></section>
+    <section className="py-10"><Head k="My digital marketing services">{SERV.h}</Head><p className="mut rise mb-6 max-w-3xl">{SERV.p}</p><ServiceDetail /></section>
+    <section className="py-10"><Head k={WHY.k}>{WHY.h}</Head>{WHY.ps.map((x) => (<p key={x} className="mut mb-2 max-w-3xl">{x}</p>))}<div className="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-3">{WHY.items.map(([h, d], i) => (<div key={h} className={`gl card rise d${(i % 4) + 1} rounded-3xl p-6`}><h3 className="font-bold">{h}</h3><p className="mut mt-2 text-sm">{d}</p></div>))}</div></section>
+    <section className="py-10"><Head k={WHO.k}>{WHO.h}</Head><p className="mut mb-3 max-w-3xl">{WHO.p}</p><p className="mb-2 font-semibold">{WHO.lh}</p><ul className="grid gap-2 sm:grid-cols-2">{WHO.li.map((x) => (<li key={x} className="gl rise rounded-2xl px-4 py-3 text-sm">{x}</li>))}</ul><p className="mut mt-4 max-w-3xl">{WHO.end}</p></section>
+    <section className="py-10"><Head k={PROCESS.k}>{PROCESS.h}</Head><ol className="grid gap-4 md:grid-cols-5">{PROCESS.steps.map(([h, d], i) => (<li key={h} className={`gl card rise d${(i % 4) + 1} rounded-3xl p-5`}><span className="gt text-sm font-bold">Step {i + 1}</span><h3 className="mt-1 font-bold">{h}</h3><p className="mut mt-2 text-sm">{d}</p></li>))}</ol></section>
+    <section className="py-10"><div className="gl rise rounded-3xl p-6 md:p-8"><h2 className="text-2xl font-extrabold md:text-3xl">{LOCAL.h}</h2>{LOCAL.ps.map((x) => (<p key={x} className="mut mt-3">{x}</p>))}</div></section>
+    <section className="py-10"><Head k="FAQ">Frequently Asked Questions</Head><div className="flex flex-col gap-3">{faq.map((f) => (<details key={f.q} className="gl rounded-2xl p-4"><summary className="font-semibold">{f.q}</summary><p className="mut mt-2 text-sm">{f.a}</p></details>))}</div></section>
+    <Cta base={base} />
+  </>);
 }
 
 function Head({ k, children }) {
@@ -81,13 +103,13 @@ export default async function Page({ params }) {
         <details className="relative sm:hidden"><summary className="gl rounded-full px-4 py-1.5 text-sm">Menu</summary><div className="gl absolute right-0 top-11 flex w-44 flex-col rounded-2xl p-2">{PAGES.map((x) => (<Link key={x} href={x ? `${base}/${x}` : base || "/"} className="nl py-2">{LABEL[x]}</Link>))}</div></details>
       </header>
       <main className="mx-auto max-w-5xl px-5 pb-16">
-        {p === "" && (<><Hero t={t} /><section className="py-8"><Head k="Services">Digital marketing services in {SITE.city} and {SITE.district}</Head><Services t={t} limit={3} /><div className="mt-6"><Link className="btn" href={`${base}/services`}>See all services</Link></div></section></>)}
-        {p === "services" && (<section className="py-14"><Head k="Services">Freelance digital marketing services for {SITE.city} and {SITE.district} businesses</Head><Services t={t} /></section>)}
+        {p === "" && (<><Hero t={t} /><HomeBody base={base} faq={FAQ.slice(0, 6)} /></>)}
+        {p === "services" && (<section className="py-14"><Head k="Services">Digital marketing services in {SITE.city} and {SITE.district}</Head><p className="mut rise mb-6 max-w-3xl">{SERV.p}</p><ServiceDetail /><Cta base={base} /></section>)}
         {p === "about" && (<section className="grid items-center gap-10 py-14 md:grid-cols-[1fr_1.4fr]"><div className="rise relative mx-auto w-56 md:w-72"><Image src="/hajid.jpg" alt={SITE.name} width={600} height={600} className="ph aspect-square w-full rounded-full object-cover" /></div><div className="rise d2"><Head k="About me">I'm {SITE.name}, a freelance digital marketer in {SITE.city}</Head><p className="mut text-lg">I'm a freelance digital marketer in {SITE.city}, {SITE.district}, with 6 months of experience in SEO, video editing, social marketing, website development, freelancing and offline marketing.</p><p className="mut mt-4 text-sm">[More about me: placeholder until the owner sends his text.]</p><a className="btn mt-6" href={wa}>Chat on WhatsApp</a></div></section>)}
         {p === "blog" && (<section className="py-14"><Head k="Blog">Digital marketing notes for local businesses in {SITE.district}</Head><div className="grid gap-4 md:grid-cols-3">{[1, 2, 3].map((n) => (<article key={n} className={`gl card rise d${n} rounded-3xl p-6`}><div className="gl mb-4 h-28 rounded-2xl"/><h3 className="text-lg font-bold">Blog post {n}</h3><p className="mut mt-2 text-sm">[Placeholder. Posts will be added by the owner.]</p></article>))}</div></section>)}
         {p === "contact" && (<section className="py-14"><Head k="Contact">Looking for the best freelance digital marketer in {SITE.district}? Let's talk</Head><div className="grid gap-4 md:grid-cols-2"><div className="gl card rise d1 rounded-3xl p-6"><h3 className="font-bold">WhatsApp</h3><p className="mut mt-2">+91 77364 60793</p><a className="btn mt-5" href={wa}>Chat on WhatsApp</a></div><div className="gl card rise d2 rounded-3xl p-6"><h3 className="font-bold">Email</h3><p className="mut mt-2">{SITE.email}</p><a className="btn mt-5" href={`mailto:${SITE.email}`}>Send an email</a></div></div><div className="mt-10"><Head k="FAQ">Common questions</Head><div className="flex flex-col gap-3">{FAQ.map((f) => (<details key={f.q} className="gl rounded-2xl p-4"><summary className="font-semibold">{f.q}</summary><p className="mut mt-2 text-sm">{f.a}</p></details>))}</div></div></section>)}
       </main>
-      <footer className="mut px-5 pb-10 text-center text-sm">{SITE.name} · Freelance digital marketer in {SITE.city}, {SITE.district}{t !== PRIMARY && <> · Template {t}: {THEMES[t]}</>}</footer>
+      <footer className="mx-auto max-w-5xl px-5 pb-10"><div className="gl grid gap-6 rounded-3xl p-6 text-sm md:grid-cols-3"><div><b className="gt text-lg">{FOOT.brand}</b><p className="mut mt-2">{FOOT.line}</p><p className="mut mt-2">{FOOT.tag}</p></div><div><b>Quick Links</b><div className="mut mt-2 flex flex-col gap-1">{PAGES.map((x) => (<Link key={x} href={x ? `${base}/${x}` : base || "/"}>{LABEL[x]}</Link>))}</div></div><div><b>Service Areas</b><p className="mut mt-2">{FOOT.areas}</p><b className="mt-4 block">Contact</b><div className="mut mt-2 flex flex-col gap-1"><a href={wa}>WhatsApp</a><a href={`mailto:${SITE.email}`}>Email</a></div></div></div><p className="mut mt-4 text-center text-xs">{FOOT.copy}{t !== PRIMARY && ` Template ${t}: ${THEMES[t]}`}</p></footer>
     </div>
   );
-                                                                                                                                     }
+    }
