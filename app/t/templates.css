@@ -3,6 +3,7 @@
 .tp[data-t="3"]{--bg:#fafafa;--fg:#141414;--mut:rgba(20,20,20,.66);--a:#e11d2e;--b:#8f0f1d;--g1:rgba(225,29,46,.06);--g2:rgba(20,20,20,.04);--gl1:rgba(255,255,255,.94);--gl2:rgba(255,255,255,.8);--bd:rgba(20,20,20,.1);--sh:rgba(20,20,20,.07);--btn:#fff}
 .tp[data-t="4"]{--bg:#000;--fg:#f4fff9;--mut:rgba(244,255,249,.7);--a:#00e5ff;--b:#b6ff3b;--g1:rgba(0,229,255,.28);--g2:rgba(182,255,59,.22);--gl1:rgba(255,255,255,.07);--gl2:rgba(255,255,255,.02);--bd:rgba(0,229,255,.35);--btn:#001014}
 .tp[data-t="5"]{--bg:#031a33;--fg:#eafcff;--mut:rgba(234,252,255,.75);--a:#1ec8ff;--b:#19e6b8;--g1:rgba(30,120,255,.55);--g2:rgba(25,230,184,.4);--btn:#00243a}
+.tp[data-t="3"] main > section:first-of-type::before{content:"PORTFOLIO";position:absolute;left:50%;top:2%;transform:translateX(-50%);font-size:clamp(4rem,15vw,14rem);font-weight:800;letter-spacing:.03em;white-space:nowrap;color:color-mix(in srgb,var(--a) 5%,transparent);-webkit-text-stroke:1.5px color-mix(in srgb,var(--a) 32%,transparent);opacity:.55;pointer-events:none;z-index:0;user-select:none}
 .tp .gl{background:linear-gradient(135deg,var(--gl1),var(--gl2));border:1px solid var(--bd);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 8px 32px var(--sh),inset 0 1px 0 rgba(255,255,255,.25)}
 .tp[data-t="3"] .gl{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 6px 24px var(--sh)}
 .tp .gt{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
