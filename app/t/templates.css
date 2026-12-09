@@ -64,9 +64,9 @@ html[data-mode="dark"] .tp[data-t="3"] .nl.on{color:var(--fg)}
 .tp[data-t="3"] main{padding-top:88px}
 .tp[data-t="3"] .hero3{position:relative;overflow:hidden;background:radial-gradient(60% 55% at 50% 100%,rgba(0,230,118,.22),transparent 72%),#0c0c0e;min-height:100vh;min-height:100svh;margin:-88px calc(50% - 50vw) 0;padding:0}
 .tp[data-t="3"] section.hero3::before{color:rgba(0,230,118,.06);-webkit-text-stroke:1.5px rgba(0,230,118,.5);opacity:1;top:4%}
-.tp[data-t="3"] .hero3-photo{position:absolute;bottom:0;left:0;right:0;margin-inline:auto;width:max-content;height:min(74vh,620px);height:min(74svh,620px);z-index:1;display:flex;align-items:flex-end}
+.tp[data-t="3"] .hero3-photo{position:absolute;bottom:0;left:0;right:0;margin-inline:auto;width:max-content;height:min(74vh,620px);height:min(74svh,620px);z-index:2;display:flex;align-items:flex-end}
 .tp[data-t="3"] .hero3-photo img{height:100%;width:auto;display:block;filter:drop-shadow(0 24px 60px rgba(0,0,0,.35))}
-.tp[data-t="3"] .hero3-name{position:absolute;left:0;right:0;bottom:6%;z-index:2;width:100%}
+.tp[data-t="3"] .hero3-name{position:absolute;left:0;right:0;top:24%;z-index:1;width:100%}
 .tp[data-t="3"] .hero3-name .ptx{margin:0}
 .tp[data-t="3"] .hero3 .ptx-fb{color:#fff;text-align:center}
 .tp[data-t="3"] .hero3-meta{position:absolute;bottom:16px;z-index:3;margin:0;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.92);white-space:nowrap}
