@@ -75,9 +75,21 @@ function ServiceDetail() {
 function Cta({ base }) {
   return (<section className="py-10"><div className="gl rise rounded-3xl p-8 text-center"><h2 className="text-3xl font-extrabold md:text-4xl">{CTA.h}</h2>{CTA.ps.map((x) => (<p key={x} className="mut mx-auto mt-3 max-w-2xl">{x}</p>))}<div className="mt-6 flex flex-wrap justify-center gap-3"><a className="btn" href={wa}>Chat on WhatsApp</a><Link className="gl rounded-full px-6 py-3 font-semibold" href={`${base}/services`}>View My Services</Link></div></div></section>);
 }
+const WORKS = [
+  { t: "Kadhakoottam AI", kind: "YouTube channel", d: "An AI-cartoon channel I run: the branding, the thumbnails and the short and long videos.", href: "https://www.youtube.com/@aicartoonzz_edit" },
+  { t: "hajiddg.kesug.com", kind: "Website + SEO", d: "My digital-marketing site on WordPress: custom theme, on-page SEO and schema markup.", href: "https://hajiddg.kesug.com/" },
+  { t: "Clippsroom", kind: "YouTube channel", d: "A clips channel for gaming and football edits: hooks, colour grade and pacing.", href: "https://www.youtube.com/@clippsroomgamin" },
+  { t: "This portfolio", kind: "Design + build", d: "The site you are on: Next.js, custom motion and a particle hero.", href: "https://hajidt.futurinx.com/" },
+];
+
+function Works() {
+  return (<section className="py-10"><Head k="Latest work">Things I have made</Head><div className="grid gap-4 sm:grid-cols-2">{WORKS.map((w, i) => (<a key={w.t} href={w.href} target="_blank" rel="noreferrer" className={`gl card rise d${(i % 4) + 1} flex flex-col rounded-3xl p-6`}><span className="gt text-sm font-bold">{w.kind}</span><h3 className="mt-1 text-2xl font-extrabold">{w.t}</h3><p className="mut mt-2 text-sm">{w.d}</p><span className="gt mt-4 text-sm font-semibold">Visit &rarr;</span></a>))}</div></section>);
+}
+
 function HomeBody({ base, faq }) {
   return (<>
     <section className="py-10"><Head k="Introduction">{INTRO.h}</Head><div className="gl rise rounded-3xl p-6 md:p-8">{INTRO.ps.map((x) => (<p key={x} className="mut mb-3 last:mb-0">{x}</p>))}<a className="btn mt-5" href={wa}>{INTRO.btn}</a></div></section>
+    <Works />
     <section className="py-10"><Head k={SERV.k}>{SERV.h}</Head><p className="mut rise mb-6 max-w-3xl">{SERV.p}</p><ServiceDetail /></section>
     <section className="py-10"><Head k={TOOLS.k}>{TOOLS.h}</Head><div className="toolgrid">{TOOLS.items.map((x, i) => (<div key={x} className={`tcell rise d${(i % 4) + 1}`}>{x}</div>))}</div></section>
     <section className="py-10"><Head k={SKILLS.k}>{SKILLS.h}</Head><div className="skillrows">{SKILLS.items.map((x, i) => (<div key={x} className="srow rise"><span className="srow-n">{String(i + 1).padStart(2, "0")}</span><span className="srow-t">{x}</span><span className="srow-a" aria-hidden="true">&rarr;</span></div>))}</div></section>
