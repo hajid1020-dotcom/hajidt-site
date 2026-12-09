@@ -64,13 +64,14 @@ html[data-mode="dark"] .tp[data-t="3"] .nl.on{color:var(--fg)}
 .tp[data-t="3"] main{padding-top:88px}
 .tp[data-t="3"] .hero3{position:relative;overflow:hidden;background:radial-gradient(60% 55% at 50% 100%,rgba(0,230,118,.22),transparent 72%),#0c0c0e;min-height:100vh;min-height:100svh;margin:-88px calc(50% - 50vw) 0;padding:0}
 .tp[data-t="3"] section.hero3::before{display:none}
-.tp[data-t="3"] .hero3-bg{position:absolute;top:1%;left:0;right:0;z-index:0;width:100%}
+.tp[data-t="3"] .hero3-bg{position:absolute;top:11%;left:0;right:0;z-index:0;width:100%;padding:0 4vw;box-sizing:border-box}
 .tp[data-t="3"] .hero3-bg .ptx{margin:0}
-.tp[data-t="3"] .hero3-bg canvas{opacity:.45;margin:0 auto}
+.tp[data-t="3"] .hero3-bg canvas{opacity:.62;margin:0 auto;display:block;max-width:100%}
 .tp[data-t="3"] .hero3-photo{position:absolute;bottom:0;left:0;right:0;margin-inline:auto;width:max-content;height:min(74vh,620px);height:min(74svh,620px);z-index:2;display:flex;align-items:flex-end}
 .tp[data-t="3"] .hero3-photo img{height:100%;width:auto;display:block;filter:drop-shadow(0 24px 60px rgba(0,0,0,.35))}
-.tp[data-t="3"] .hero3-name{position:absolute;left:0;right:0;top:24%;z-index:1;width:100%}
-.tp[data-t="3"] .hero3-name .ptx{margin:0}
+.tp[data-t="3"] .hero3-side{position:absolute;left:18px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:clamp(2.4rem,6.5vw,5.5rem);font-weight:800;letter-spacing:.08em;color:#f4f4f5;z-index:3;margin:0;line-height:1.1}
+.tp[data-t="3"] .hero3-side::after{content:".";color:#00e676}
+@media (max-width:639px){.tp[data-t="3"] .hero3-side{writing-mode:horizontal-tb;transform:none;top:auto;bottom:74px;left:16px;font-size:1.7rem;letter-spacing:.14em}}
 .tp[data-t="3"] .hero3 .ptx-fb{color:#fff;text-align:center}
 .tp[data-t="3"] .hero3-meta{position:absolute;bottom:16px;z-index:3;margin:0;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.92);white-space:nowrap}
 .tp[data-t="3"] .hero3-meta-l{left:20px}
@@ -118,3 +119,19 @@ html[data-mode="dark"] .tp[data-t="3"] .nl.on{color:var(--fg)}
 .tp[data-t="3"] .svcd article::after{content:"\2197";position:absolute;right:1.2rem;bottom:1.6rem;font-size:1.5rem;color:#00e676;opacity:0;transform:translate(-8px,8px);transition:opacity .35s,transform .35s}
 .tp[data-t="3"] .svcd article:hover::after{opacity:1;transform:none}
 .tp[data-t="3"] .svcd article p.lead, .tp[data-t="3"] .svcd article p.font-semibold{max-width:60%}
+
+/* toolbox grid */
+.tp[data-t="3"] .toolgrid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.1);border-left:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden}
+.tp[data-t="3"] .tcell{border-right:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);padding:1.9rem 1.1rem;text-align:center;font-weight:600;font-size:14px;letter-spacing:.05em;background:rgba(255,255,255,.015);transition:background .35s,color .35s,transform .35s}
+.tp[data-t="3"] .tcell:hover{background:rgba(0,230,118,.1);color:#00e676;transform:translateY(-2px)}
+@media (max-width:639px){.tp[data-t="3"] .toolgrid{grid-template-columns:repeat(2,1fr)}.tp[data-t="3"] .tcell{padding:1.3rem .8rem;font-size:13px}}
+/* blog cards hover wash */
+.tp[data-t="3"] .blogg article{transition:background .35s,border-color .35s,transform .35s}
+.tp[data-t="3"] .blogg article:hover{background:rgba(0,230,118,.07);border-color:rgba(0,230,118,.45);transform:translateY(-4px)}
+.tp[data-t="3"] .blogg h3{font-size:clamp(1.35rem,2.4vw,1.8rem);line-height:1.2}
+/* oversized footer contact */
+.tp[data-t="3"] .footbig{margin-bottom:1.5rem}
+.tp[data-t="3"] .footbig a{display:inline-block;font-size:clamp(2.8rem,9vw,7rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--fg);text-decoration:none;transition:color .3s}
+.tp[data-t="3"] .footbig a:hover{color:#00e676}
+.tp[data-t="3"] .footbig a::after{content:" \2197";color:#00e676;font-size:.55em;vertical-align:super}
+.tp[data-t="3"] .hero3-cut{transform-origin:center bottom;will-change:transform,opacity}
