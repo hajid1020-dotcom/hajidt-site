@@ -178,5 +178,18 @@
       "Meta Business Suite",
       "Google Search Console"
     ]
+  },
+  "skills": {
+    "k": "Skills & focus",
+    "h": "What I work with",
+    "items": [
+      "SEO",
+      "Local SEO",
+      "Social Media Marketing",
+      "Google Ads",
+      "Content Marketing",
+      "Website Development",
+      "Video Editing"
+    ]
   }
 }
