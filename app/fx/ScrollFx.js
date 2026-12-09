@@ -30,6 +30,7 @@ export default function ScrollFx() {
     els.forEach((el) => io.observe(el));
 
     const px = Array.from(document.querySelectorAll(".tp .orb"));
+    const photo = document.querySelector(".tp[data-t='3'] .hero3-cut");
     let raf = 0;
     function onScroll() {
       if (raf) return;
@@ -37,6 +38,11 @@ export default function ScrollFx() {
         raf = 0;
         const y = window.scrollY;
         px.forEach((el, i) => { el.style.transform = `translateY(${y * (i % 2 ? -0.05 : 0.07)}px)`; });
+        if (photo) {
+          const p = Math.min(1, y / (window.innerHeight * 0.9));
+          photo.style.transform = `scale(${1 + p * 0.35})`;
+          photo.style.opacity = String(1 - p * 0.45);
+        }
       });
     }
     window.addEventListener("scroll", onScroll, { passive: true });
