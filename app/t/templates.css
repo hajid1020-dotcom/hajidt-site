@@ -90,3 +90,16 @@ html[data-mode="dark"] .tp[data-t="3"] .nl.on{color:var(--fg)}
 .tp[data-t="3"] main h2{font-size:clamp(1.9rem,4.2vw,3rem);letter-spacing:-.02em;line-height:1.08}
 .tp[data-t="3"] main h1{font-size:clamp(2.1rem,4.8vw,3.4rem);letter-spacing:-.02em;line-height:1.06}
 .tp[data-t="3"] .gl.card{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s,border-color .5s}
+
+/* dotted particle texture behind hero photo */
+.tp[data-t="3"] .hero3::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(94vw,900px);height:80%;background-image:radial-gradient(rgba(255,255,255,.13) 1.2px,transparent 1.3px);background-size:22px 22px;-webkit-mask-image:radial-gradient(62% 72% at 50% 100%,#000 25%,transparent 74%);mask-image:radial-gradient(62% 72% at 50% 100%,#000 25%,transparent 74%);z-index:0;pointer-events:none}
+/* navbar: slide-in links + hide on scroll down */
+.tp[data-t="3"] .hdr3{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.tp[data-t="3"] .hdr3.hd-hide{transform:translate(-50%,-150%)}
+.tp[data-t="3"] .hdr3 .nl{animation:nlin .55s cubic-bezier(.22,1,.36,1) both}
+.tp[data-t="3"] .hdr3 nav a:nth-child(1){animation-delay:.15s}
+.tp[data-t="3"] .hdr3 nav a:nth-child(2){animation-delay:.22s}
+.tp[data-t="3"] .hdr3 nav a:nth-child(3){animation-delay:.29s}
+.tp[data-t="3"] .hdr3 nav a:nth-child(4){animation-delay:.36s}
+.tp[data-t="3"] .hdr3 nav a:nth-child(5){animation-delay:.43s}
+@keyframes nlin{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
