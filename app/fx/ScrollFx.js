@@ -71,9 +71,22 @@ export default function ScrollFx() {
         cleanups.push(() => { btn.removeEventListener("pointermove", move); btn.removeEventListener("pointerleave", leave); });
       });
     }
+
+    const hdr = document.querySelector(".hdr3");
+    let lastY = window.scrollY;
+    let onHdr = null;
+    if (hdr) {
+      onHdr = () => {
+        const y = window.scrollY;
+        hdr.classList.toggle("hd-hide", y > 140 && y > lastY);
+        lastY = y;
+      };
+      window.addEventListener("scroll", onHdr, { passive: true });
+    }
     return () => {
       io.disconnect();
       window.removeEventListener("scroll", onScroll);
+      if (onHdr) window.removeEventListener("scroll", onHdr);
       if (raf) cancelAnimationFrame(raf);
       cleanups.forEach((f) => f());
     };
