@@ -14,7 +14,7 @@ import "../../templates.css";
 import { getPosts, fmtDate } from "../../../../lib/blog";
 import PG from "../../../../content/pages.json";
 import ParticleText from "../../../fx/ParticleText";
-import { HERO, INTRO, SERV, WHY, WHO, PROCESS, LOCAL, CTA, FOOT, TOOLS, SKILLS } from "../../../../lib/home";
+import { HERO, INTRO, SERV, WHY, WHO, PROCESS, LOCAL, CTA, FOOT, TOOLS, SKILLS, WORKS } from "../../../../lib/home";
 
 const THEMES = { 1: "Aurora Glass", 2: "Sunset Glass", 3: "Mint Light Glass", 4: "Neon Black", 5: "Ocean Gradient" };
 const PAGES = ["", "services", "about", "blog", "contact"];
@@ -75,15 +75,8 @@ function ServiceDetail() {
 function Cta({ base }) {
   return (<section className="py-10"><div className="gl rise rounded-3xl p-8 text-center"><h2 className="text-3xl font-extrabold md:text-4xl">{CTA.h}</h2>{CTA.ps.map((x) => (<p key={x} className="mut mx-auto mt-3 max-w-2xl">{x}</p>))}<div className="mt-6 flex flex-wrap justify-center gap-3"><a className="btn" href={wa}>Chat on WhatsApp</a><Link className="gl rounded-full px-6 py-3 font-semibold" href={`${base}/services`}>View My Services</Link></div></div></section>);
 }
-const WORKS = [
-  { t: "Kadhakoottam AI", kind: "YouTube channel", d: "An AI-cartoon channel I run: the branding, the thumbnails and the short and long videos.", href: "https://www.youtube.com/@aicartoonzz_edit" },
-  { t: "hajiddg.kesug.com", kind: "Website + SEO", d: "My digital-marketing site on WordPress: custom theme, on-page SEO and schema markup.", href: "https://hajiddg.kesug.com/" },
-  { t: "Clippsroom", kind: "YouTube channel", d: "A clips channel for gaming and football edits: hooks, colour grade and pacing.", href: "https://www.youtube.com/@clippsroomgamin" },
-  { t: "This portfolio", kind: "Design + build", d: "The site you are on: Next.js, custom motion and a particle hero.", href: "https://hajidt.futurinx.com/" },
-];
-
 function Works() {
-  return (<section className="py-10"><Head k="Latest work">Things I have made</Head><div className="grid gap-4 sm:grid-cols-2">{WORKS.map((w, i) => (<a key={w.t} href={w.href} target="_blank" rel="noreferrer" className={`gl card rise d${(i % 4) + 1} flex flex-col rounded-3xl p-6`}><span className="gt text-sm font-bold">{w.kind}</span><h3 className="mt-1 text-2xl font-extrabold">{w.t}</h3><p className="mut mt-2 text-sm">{w.d}</p><span className="gt mt-4 text-sm font-semibold">Visit &rarr;</span></a>))}</div></section>);
+  return (<section className="py-10"><Head k={WORKS.k}>{WORKS.h}</Head><div className="grid gap-4 sm:grid-cols-2">{WORKS.items.map((w, i) => (<a key={w.t} href={w.href} target="_blank" rel="noreferrer" className={`gl card rise d${(i % 4) + 1} flex flex-col rounded-3xl p-6`}><span className="gt text-sm font-bold">{w.kind}</span><h3 className="mt-1 text-2xl font-extrabold">{w.t}</h3><p className="mut mt-2 text-sm">{w.d}</p><span className="gt mt-4 text-sm font-semibold">Visit &rarr;</span></a>))}</div></section>);
 }
 
 function HomeBody({ base, faq }) {
