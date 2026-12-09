@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-export default function ParticleText({ text, accent = "#e11d2e", color = "" }) {
+export default function ParticleText({ text, accent = "#e11d2e", color = "", loose = false, tag = "h1" }) {
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
   const [ready, setReady] = useState(false);
@@ -43,12 +43,13 @@ export default function ParticleText({ text, accent = "#e11d2e", color = "" }) {
       octx.fillStyle = "#fff";
       lines.forEach((l, i) => octx.fillText(l, W / 2, pad + lh * i + lh / 2));
       const data = octx.getImageData(0, 0, W, H).data;
-      const gap = single ? (W > 700 ? 5 : 4) : (W > 700 ? 4 : 3);
+      let gap = single ? (W > 700 ? 5 : 4) : (W > 700 ? 4 : 3);
+      if (loose) gap *= 2;
       parts = [];
       for (let y = 0; y < H; y += gap) {
         for (let x = 0; x < W; x += gap) {
           if (data[(y * W + x) * 4 + 3] > 128) {
-            parts.push({ x, y, hx: x, hy: y, vx: 0, vy: 0, r: Math.random() < 0.14 ? 1.7 : 1.15, red: Math.random() < 0.1 });
+            parts.push({ x, y, hx: x, hy: y, vx: 0, vy: 0, r: Math.random() < 0.14 ? 1.7 : 1.15, red: Math.random() < 0.1, jx: (Math.random() - 0.5) * 110, fly: H * (0.45 + Math.random() * 0.95) });
           }
         }
       }
@@ -60,22 +61,27 @@ export default function ParticleText({ text, accent = "#e11d2e", color = "" }) {
     function tick() {
       ctx.clearRect(0, 0, W, H);
       const R = 90, R2 = R * R;
+      const sp = Math.min(window.scrollY / (window.innerHeight * 0.5), 1);
+      const fade = Math.max(0, 1 - sp * 1.05);
+      const mScale = 1 - sp;
       for (const p of parts) {
-        const dx = p.x - mouse.x, dy = p.y - mouse.y;
-        const d2 = dx * dx + dy * dy;
-        if (d2 < R2 && d2 > 0.01) {
-          const d = Math.sqrt(d2);
-          const f = ((R - d) / R) * 3.4;
-          p.vx += (dx / d) * f;
-          p.vy += (dy / d) * f;
+        if (mScale > 0.05) {
+          const dx = p.x - mouse.x, dy = p.y - mouse.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < R2 && d2 > 0.01) {
+            const d = Math.sqrt(d2);
+            const f = ((R - d) / R) * 3.4 * mScale;
+            p.vx += (dx / d) * f;
+            p.vy += (dy / d) * f;
+          }
         }
-        p.vx += (p.hx - p.x) * 0.045;
-        p.vy += (p.hy - p.y) * 0.045;
+        p.vx += (p.hx + p.jx * sp - p.x) * 0.045;
+        p.vy += (p.hy - p.fly * sp - p.y) * 0.045;
         p.vx *= 0.86; p.vy *= 0.86;
         p.x += p.vx; p.y += p.vy;
         const disp = Math.abs(p.x - p.hx) + Math.abs(p.y - p.hy);
         const s = p.r + (disp > 24 ? 0.5 : 0);
-        ctx.globalAlpha = disp > 24 ? 0.5 : 1;
+        ctx.globalAlpha = (disp > 24 ? 0.55 : 1) * fade;
         ctx.fillStyle = p.red ? accent : fg;
         ctx.fillRect(p.x, p.y, s, s);
       }
@@ -116,12 +122,13 @@ export default function ParticleText({ text, accent = "#e11d2e", color = "" }) {
       host.removeEventListener("pointermove", onMove);
       host.removeEventListener("pointerleave", onLeave);
     };
-  }, [text, accent, color]);
+  }, [text, accent, color, loose, tag]);
 
+  const Tag = tag;
   return (
-    <h1 ref={wrapRef} className={`ptx${ready ? " on" : ""}`}>
+    <Tag ref={wrapRef} className={`ptx${ready ? " on" : ""}`}>
       <span className="ptx-fb">{text}</span>
       <canvas ref={canvasRef} aria-hidden="true" />
-    </h1>
+    </Tag>
   );
 }
