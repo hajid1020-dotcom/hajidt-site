@@ -1,12 +1,12 @@
 {
   "hero": {
     "h1": "Best Freelance Digital Marketer in Perinthalmanna",
-    "sub": "Helping Local Businesses Get Found on Google and Grow Online",
+    "sub": "Designer, editor and marketer - I make things people notice",
     "p1": "Looking for a freelance digital marketer in Perinthalmanna who understands your business and your local customers?",
     "p2": "I help small businesses improve their online visibility through SEO, social media marketing, Google Ads, website development and creative content."
   },
   "intro": {
-    "h": "Digital Marketing for Local Businesses in Perinthalmanna",
+    "h": "I turn small businesses into brands people notice",
     "ps": [
       "I'm Muhammed Hajid, a freelance digital marketer based in Perinthalmanna, Malappuram.",
       "I work with local businesses that want to improve their online presence, reach the right customers and build a stronger brand.",
@@ -17,7 +17,7 @@
     "btn": "Let's Discuss Your Business"
   },
   "serv": {
-    "h": "Digital Marketing Services in Perinthalmanna",
+    "h": "What I Do",
     "p": "Every business has different marketing needs. I provide practical digital marketing services to help businesses build visibility, attract relevant audiences and improve their online presence.",
     "items": [
       {
@@ -65,11 +65,12 @@
         "li": [],
         "lh": ""
       }
-    ]
+    ],
+    "k": "My services"
   },
   "why": {
     "k": "Why work with me?",
-    "h": "A Practical Approach to Digital Marketing",
+    "h": "How I think about marketing",
     "ps": [
       "Choosing the right digital marketer is about more than choosing someone who can post content or run advertisements.",
       "You need someone who understands your goals and communicates clearly."
@@ -99,7 +100,7 @@
   },
   "who": {
     "k": "Who I work with",
-    "h": "Digital Marketing for Different Types of Businesses",
+    "h": "People and businesses I work with",
     "p": "My services can support businesses that want to improve their online visibility and connect with more relevant customers.",
     "lh": "I can help:",
     "li": [
@@ -140,7 +141,7 @@
     ]
   },
   "local": {
-    "h": "Looking for a Freelance Digital Marketer in Perinthalmanna?",
+    "h": "Based in Perinthalmanna, working with businesses everywhere",
     "ps": [
       "If your business serves customers in Perinthalmanna, local digital marketing can help you build a stronger connection with people searching for nearby services.",
       "I provide digital marketing support for businesses in Perinthalmanna, Malappuram and nearby areas.",
@@ -149,7 +150,7 @@
     ]
   },
   "cta": {
-    "h": "Let's Build a Stronger Online Presence for Your Business",
+    "h": "Let's make something people remember",
     "ps": [
       "Your business deserves to be visible where potential customers are searching.",
       "If you're a business owner in Perinthalmanna or Malappuram looking for digital marketing support, let's discuss your goals.",
