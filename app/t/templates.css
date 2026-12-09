@@ -59,3 +59,23 @@ html[data-mode="dark"] .ld-bar{background:#262628}
 html[data-mode="dark"] .tp .tg-sun{display:block}
 html[data-mode="dark"] .tp .tg-moon{display:none}
 html[data-mode="dark"] .tp[data-t="3"] .nl.on{color:var(--fg)}
+
+/* hero v2 (t3): red full-bleed, cutout photo, particle name */
+.tp[data-t="3"] main{padding-top:88px}
+.tp[data-t="3"] .hero3{position:relative;overflow:hidden;background:#e11d2e;min-height:100vh;min-height:100svh;margin:-88px calc(50% - 50vw) 0;padding:0}
+.tp[data-t="3"] section.hero3::before{color:rgba(255,255,255,.07);-webkit-text-stroke:1.5px rgba(255,255,255,.4);opacity:1;top:4%}
+.tp[data-t="3"] .hero3-photo{position:absolute;bottom:0;left:0;right:0;margin-inline:auto;width:max-content;height:min(74vh,620px);height:min(74svh,620px);z-index:1;display:flex;align-items:flex-end}
+.tp[data-t="3"] .hero3-photo img{height:100%;width:auto;display:block;filter:drop-shadow(0 24px 60px rgba(0,0,0,.35))}
+.tp[data-t="3"] .hero3-name{position:absolute;left:0;right:0;bottom:6%;z-index:2;width:100%}
+.tp[data-t="3"] .hero3-name .ptx{margin:0}
+.tp[data-t="3"] .hero3 .ptx-fb{color:#fff;text-align:center}
+.tp[data-t="3"] .hero3-meta{position:absolute;bottom:16px;z-index:3;margin:0;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.92);white-space:nowrap}
+.tp[data-t="3"] .hero3-meta-l{left:20px}
+.tp[data-t="3"] .hero3-meta-r{right:20px}
+@media (max-width:600px){.tp[data-t="3"] .hero3-meta{font-size:8px;letter-spacing:.12em}.tp[data-t="3"] .hero3-meta-l{left:12px}.tp[data-t="3"] .hero3-meta-r{right:12px}}
+
+/* designer navbar (t3): fixed glass pill, numbered links */
+.tp[data-t="3"] .hdr3{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;justify-content:space-between;width:calc(100% - 24px);max-width:64rem;padding:9px 18px;border-radius:999px;background:rgba(250,250,250,.74);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(20,20,20,.08);box-shadow:0 10px 34px rgba(0,0,0,.1)}
+.tp[data-t="3"] .hdr3 .nl{font-size:11px;letter-spacing:.13em;text-transform:uppercase;padding:6px 9px}
+.tp[data-t="3"] .hdr3 .nl-n{color:#e11d2e;font-size:9px;margin-right:5px}
+.tp[data-t="3"] .hdr3 .nl.on{color:#e11d2e}
