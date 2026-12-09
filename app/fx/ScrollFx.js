@@ -47,30 +47,7 @@ export default function ScrollFx() {
     }
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    if (window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const dot = document.createElement("div");
-      dot.className = "cur-dot";
-      const ring = document.createElement("div");
-      ring.className = "cur-ring";
-      document.body.append(dot, ring);
-      let mx = -100, my = -100, rx = -100, ry = -100, live = true;
-      window.addEventListener("mousemove", (e) => {
-        mx = e.clientX; my = e.clientY;
-        dot.style.left = mx + "px"; dot.style.top = my + "px";
-        const t = e.target.closest && e.target.closest("a, button, summary, .tcell, .srow");
-        ring.classList.toggle("cur-on", !!t);
-      }, { passive: true });
-      (function loop() {
-        if (!live) return;
-        rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
-        ring.style.left = rx + "px"; ring.style.top = ry + "px";
-        requestAnimationFrame(loop);
-      })();
-      cleanupsCursor = () => { live = false; dot.remove(); ring.remove(); };
-    }
-
     const cleanups = [];
-    let cleanupsCursor = null;
     if (window.matchMedia("(pointer: fine)").matches) {
       document.querySelectorAll(".tp .card").forEach((card) => {
         function move(e) {
@@ -113,7 +90,6 @@ export default function ScrollFx() {
       window.addEventListener("scroll", onHdr, { passive: true });
     }
     return () => {
-      if (cleanupsCursor) cleanupsCursor();
       io.disconnect();
       window.removeEventListener("scroll", onScroll);
       if (onHdr) window.removeEventListener("scroll", onHdr);
@@ -123,3 +99,4 @@ export default function ScrollFx() {
   }, [pathname]);
   return null;
 }
+
