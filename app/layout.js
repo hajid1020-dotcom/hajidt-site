@@ -1,6 +1,8 @@
 import "./globals.css";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
+import Loader from "./fx/Loader";
+import ScrollFx from "./fx/ScrollFx";
 import { SITE } from "../lib/site";
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap", variable: "--font-jakarta" });
 export const metadata = {
@@ -12,5 +14,5 @@ export const metadata = {
 };
 export const viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#eefbf6" }, { media: "(prefers-color-scheme: dark)", color: "#06120e" }] };
 export default function Root({ children }) {
-  return (<html lang="en-IN" className={jakarta.variable} suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: `try{var m=localStorage.getItem("mode");if(m!=="light"&&m!=="dark"){m=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.mode=m}catch(e){}` }} /></head><body className="font-sans antialiased">{children}<Script id="va" strategy="afterInteractive">{`window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}`}</Script><Script src="https://www.googletagmanager.com/gtag/js?id=G-3YKVZY3D4Q" strategy="afterInteractive" /><Script id="ga4" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-3YKVZY3D4Q")`}</Script><Script src="/_vercel/insights/script.js" strategy="afterInteractive" defer /></body></html>);
+  return (<html lang="en-IN" className={jakarta.variable} suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: `try{var m=localStorage.getItem("mode");if(m!=="light"&&m!=="dark"){m=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.mode=m}catch(e){}` }} /></head><body className="font-sans antialiased"><Loader /><ScrollFx />{children}<Script id="va" strategy="afterInteractive">{`window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}`}</Script><Script src="https://www.googletagmanager.com/gtag/js?id=G-3YKVZY3D4Q" strategy="afterInteractive" /><Script id="ga4" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-3YKVZY3D4Q")`}</Script><Script src="/_vercel/insights/script.js" strategy="afterInteractive" defer /></body></html>);
 }
