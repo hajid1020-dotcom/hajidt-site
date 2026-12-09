@@ -1,0 +1,82 @@
+"use client";
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+
+export default function ScrollFx() {
+  const pathname = usePathname();
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const main = document.querySelector(".tp main") || document.querySelector("main");
+    if (!main) return;
+
+    const els = [];
+    main.querySelectorAll("section").forEach((sec) => {
+      Array.from(sec.children).forEach((el, i) => {
+        if (el.classList.contains("rv")) return;
+        el.classList.add("rv");
+        el.style.transitionDelay = `${Math.min(i * 70, 350)}ms`;
+        els.push(el);
+      });
+    });
+    const io = new IntersectionObserver((entries) => {
+      for (const en of entries) {
+        if (!en.isIntersecting) continue;
+        const el = en.target;
+        el.classList.add("in");
+        setTimeout(() => { el.style.transitionDelay = "0ms"; }, 800);
+        io.unobserve(el);
+      }
+    }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
+    els.forEach((el) => io.observe(el));
+
+    const px = Array.from(document.querySelectorAll(".tp .orb"));
+    let raf = 0;
+    function onScroll() {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const y = window.scrollY;
+        px.forEach((el, i) => { el.style.transform = `translateY(${y * (i % 2 ? -0.05 : 0.07)}px)`; });
+      });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const cleanups = [];
+    if (window.matchMedia("(pointer: fine)").matches) {
+      document.querySelectorAll(".tp .card").forEach((card) => {
+        function move(e) {
+          const r = card.getBoundingClientRect();
+          const x = e.clientX - r.left, y = e.clientY - r.top;
+          card.style.setProperty("--mx", x + "px");
+          card.style.setProperty("--my", y + "px");
+          const rx = (y / r.height - 0.5) * -5;
+          const ry = (x / r.width - 0.5) * 7;
+          card.style.transform = `translateY(-6px) perspective(700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+        }
+        function leave() { card.style.transform = ""; }
+        card.addEventListener("pointermove", move);
+        card.addEventListener("pointerleave", leave);
+        cleanups.push(() => { card.removeEventListener("pointermove", move); card.removeEventListener("pointerleave", leave); });
+      });
+      document.querySelectorAll(".tp .btn").forEach((btn) => {
+        function move(e) {
+          const r = btn.getBoundingClientRect();
+          const mx = (e.clientX - r.left - r.width / 2) * 0.18;
+          const my = (e.clientY - r.top - r.height / 2) * 0.3;
+          btn.style.transform = `translate3d(${mx.toFixed(1)}px, ${my.toFixed(1)}px, 0)`;
+        }
+        function leave() { btn.style.transform = ""; }
+        btn.addEventListener("pointermove", move);
+        btn.addEventListener("pointerleave", leave);
+        cleanups.push(() => { btn.removeEventListener("pointermove", move); btn.removeEventListener("pointerleave", leave); });
+      });
+    }
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+      cleanups.forEach((f) => f());
+    };
+  }, [pathname]);
+  return null;
+}
