@@ -16,6 +16,7 @@ import "../../templates.css";
 import { getPosts, fmtDate } from "../../../../lib/blog";
 import PG from "../../../../content/pages.json";
 import ThemeToggle from "../../ThemeToggle";
+import ParticleText from "../../../fx/ParticleText";
 import { HERO, INTRO, SERV, WHY, WHO, PROCESS, LOCAL, CTA, FOOT } from "../../../../lib/home";
 
 const THEMES = { 1: "Aurora Glass", 2: "Sunset Glass", 3: "Mint Light Glass", 4: "Neon Black", 5: "Ocean Gradient" };
@@ -50,7 +51,7 @@ function Hero({ t }) {
   const text = (
     <div>
       <p className="rise gl mb-4 inline-block rounded-full px-4 py-1 text-sm">{SITE.city}, {SITE.district}</p>
-      <h1 className={`rise d1 font-extrabold leading-tight ${t === 4 ? "break-words text-3xl uppercase tracking-tight sm:text-5xl md:text-6xl" : "text-4xl md:text-6xl"}`}>{HERO.h1}</h1>
+      {t === PRIMARY ? (<ParticleText text={HERO.h1} />) : (<h1 className={`rise d1 font-extrabold leading-tight ${t === 4 ? "break-words text-3xl uppercase tracking-tight sm:text-5xl md:text-6xl" : "text-4xl md:text-6xl"}`}>{HERO.h1}</h1>)}
       <h2 className="rise d1 gt mt-4 text-xl font-bold md:text-2xl">{HERO.sub}</h2>
       <p className="rise d2 mut mt-4 max-w-xl text-lg">{HERO.p1}</p>
       <p className="rise d2 mut mt-3 max-w-xl">{HERO.p2}</p>
