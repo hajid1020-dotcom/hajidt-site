@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-export default function ParticleText({ text, accent = "#e11d2e" }) {
+export default function ParticleText({ text, accent = "#e11d2e", color = "" }) {
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
   const [ready, setReady] = useState(false);
@@ -14,12 +14,13 @@ export default function ParticleText({ text, accent = "#e11d2e" }) {
     let raf = 0, parts = [], W = 0, H = 0;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const mouse = { x: -9999, y: -9999 };
-    const fg = getComputedStyle(wrap).color || "#141414";
+    const fg = color || getComputedStyle(wrap).color || "#141414";
 
     function build() {
       const w = wrap.clientWidth;
       if (!w) return;
-      const size = Math.max(34, Math.min(72, Math.round(w / 9)));
+      const single = !text.includes(" ");
+      const size = single ? Math.min(Math.round((w / Math.max(text.length, 3)) * 1.5), 240) : Math.max(34, Math.min(72, Math.round(w / 9)));
       const pad = 16;
       const font = `800 ${size}px "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif`;
       const off = document.createElement("canvas");
@@ -42,7 +43,7 @@ export default function ParticleText({ text, accent = "#e11d2e" }) {
       octx.fillStyle = "#fff";
       lines.forEach((l, i) => octx.fillText(l, W / 2, pad + lh * i + lh / 2));
       const data = octx.getImageData(0, 0, W, H).data;
-      const gap = W > 700 ? 4 : 3;
+      const gap = single ? (W > 700 ? 5 : 4) : (W > 700 ? 4 : 3);
       parts = [];
       for (let y = 0; y < H; y += gap) {
         for (let x = 0; x < W; x += gap) {
@@ -115,7 +116,7 @@ export default function ParticleText({ text, accent = "#e11d2e" }) {
       host.removeEventListener("pointermove", onMove);
       host.removeEventListener("pointerleave", onLeave);
     };
-  }, [text, accent]);
+  }, [text, accent, color]);
 
   return (
     <h1 ref={wrapRef} className={`ptx${ready ? " on" : ""}`}>
