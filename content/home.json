@@ -164,5 +164,19 @@
     "tag": "Helping local businesses improve their online presence through SEO, Local SEO, Social Media Marketing, Google Ads and Website Development.",
     "areas": "Perinthalmanna | Malappuram | Pattikkad | Chungam",
     "copy": "© 2026 Hajid Digital Marketing. All rights reserved."
+  },
+  "tools": {
+    "k": "My toolbox",
+    "h": "Tools I use every day",
+    "items": [
+      "Photoshop",
+      "Premiere Pro",
+      "After Effects",
+      "Figma",
+      "Canva",
+      "WordPress",
+      "Meta Business Suite",
+      "Google Search Console"
+    ]
   }
 }
