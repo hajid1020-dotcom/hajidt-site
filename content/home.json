@@ -1,1 +1,167 @@
-
+{
+  "hero": {
+    "h1": "Best Freelance Digital Marketer in Perinthalmanna",
+    "sub": "Helping Local Businesses Get Found on Google and Grow Online",
+    "p1": "Looking for a freelance digital marketer in Perinthalmanna who understands your business and your local customers?",
+    "p2": "I help small businesses improve their online visibility through SEO, social media marketing, Google Ads, website development and creative content."
+  },
+  "intro": {
+    "h": "Digital Marketing for Local Businesses in Perinthalmanna",
+    "ps": [
+      "I'm Muhammed Hajid, a freelance digital marketer based in Perinthalmanna, Malappuram.",
+      "I work with local businesses that want to improve their online presence, reach the right customers and build a stronger brand.",
+      "Today, many customers search on Google or social media before choosing a business. If your business is difficult to find online, you may be missing opportunities to connect with potential customers.",
+      "My approach is simple: understand your business, identify what needs improvement and create a practical digital marketing strategy that fits your goals.",
+      "Whether you need better Google visibility, an active social media presence or a professional website, I can help you take the next step."
+    ],
+    "btn": "Let's Discuss Your Business"
+  },
+  "serv": {
+    "h": "Digital Marketing Services in Perinthalmanna",
+    "p": "Every business has different marketing needs. I provide practical digital marketing services to help businesses build visibility, attract relevant audiences and improve their online presence.",
+    "items": [
+      {
+        "t": "Video Editing",
+        "lead": "Videos people actually finish watching.",
+        "ps": [
+          "Reels, promos, event aftermovies and brand stories - edited tight, with clean color, sound and motion graphics where they help."
+        ],
+        "li": [],
+        "lh": ""
+      },
+      {
+        "t": "Photoshop & Design",
+        "lead": "Designs that look professional, not template-made.",
+        "ps": [
+          "Posters, thumbnails, menus, price lists and social creatives, designed bold and clean so your brand looks serious."
+        ],
+        "li": [],
+        "lh": ""
+      },
+      {
+        "t": "Website + SEO",
+        "lead": "A site that loads fast and gets found.",
+        "ps": [
+          "Simple, mobile-friendly websites with WhatsApp contact built in, plus the on-page SEO basics: titles, structure, speed and Google Business Profile setup."
+        ],
+        "li": [],
+        "lh": ""
+      },
+      {
+        "t": "Social Media Marketing",
+        "lead": "A page that stays alive and grows.",
+        "ps": [
+          "Monthly content planning, design and posting for Instagram and Facebook, with a rhythm your audience can rely on."
+        ],
+        "li": [],
+        "lh": ""
+      },
+      {
+        "t": "Digital Marketing",
+        "lead": "Everything pulling in one direction.",
+        "ps": [
+          "Strategy, content, social and ads planned together so each rupee of your marketing works toward real enquiries, not vanity numbers."
+        ],
+        "li": [],
+        "lh": ""
+      }
+    ]
+  },
+  "why": {
+    "k": "Why work with me?",
+    "h": "A Practical Approach to Digital Marketing",
+    "ps": [
+      "Choosing the right digital marketer is about more than choosing someone who can post content or run advertisements.",
+      "You need someone who understands your goals and communicates clearly."
+    ],
+    "items": [
+      {
+        "t": "Local Business Understanding",
+        "d": "I understand the importance of local visibility for businesses in Perinthalmanna and the surrounding Malappuram area."
+      },
+      {
+        "t": "Clear Communication",
+        "d": "You receive straightforward updates and explanations without unnecessary marketing jargon."
+      },
+      {
+        "t": "Direct Work and Coordination",
+        "d": "I personally handle the planning and execution of the services I provide, keeping communication simple and direct."
+      },
+      {
+        "t": "Marketing Based on Your Goals",
+        "d": "Every business is different. I focus on understanding your needs before suggesting a marketing approach."
+      },
+      {
+        "t": "Simple and Practical Planning",
+        "d": "I prefer clear strategies that can be implemented, monitored and improved over time."
+      }
+    ]
+  },
+  "who": {
+    "k": "Who I work with",
+    "h": "Digital Marketing for Different Types of Businesses",
+    "p": "My services can support businesses that want to improve their online visibility and connect with more relevant customers.",
+    "lh": "I can help:",
+    "li": [
+      "Local shops and retail businesses",
+      "Restaurants and cafes",
+      "Clinics and service providers",
+      "Educational institutions",
+      "Small and growing businesses",
+      "Personal brands and professionals",
+      "Businesses serving customers across Malappuram"
+    ],
+    "end": "Whether you are starting your online presence or improving an existing one, the first step is understanding what your business needs."
+  },
+  "process": {
+    "k": "My working process",
+    "h": "How We Can Work Together",
+    "steps": [
+      {
+        "t": "Understand Your Business",
+        "d": "We discuss your business, services, target customers and current online presence."
+      },
+      {
+        "t": "Identify Opportunities",
+        "d": "I review your marketing needs and identify areas that may need improvement."
+      },
+      {
+        "t": "Plan the Strategy",
+        "d": "We create a practical plan based on your goals, priorities and available budget."
+      },
+      {
+        "t": "Implement the Work",
+        "d": "I begin working on the agreed digital marketing services."
+      },
+      {
+        "t": "Review and Improve",
+        "d": "We monitor progress, understand what is working and make improvements where necessary."
+      }
+    ]
+  },
+  "local": {
+    "h": "Looking for a Freelance Digital Marketer in Perinthalmanna?",
+    "ps": [
+      "If your business serves customers in Perinthalmanna, local digital marketing can help you build a stronger connection with people searching for nearby services.",
+      "I provide digital marketing support for businesses in Perinthalmanna, Malappuram and nearby areas.",
+      "From improving your Google Business Profile to creating locally relevant website content, I focus on helping your business become easier to discover online.",
+      "A strong local presence takes time and consistent work. The right strategy can help your business build visibility and trust with potential customers."
+    ]
+  },
+  "cta": {
+    "h": "Let's Build a Stronger Online Presence for Your Business",
+    "ps": [
+      "Your business deserves to be visible where potential customers are searching.",
+      "If you're a business owner in Perinthalmanna or Malappuram looking for digital marketing support, let's discuss your goals.",
+      "Tell me about your business, your current challenges and what you want to achieve online.",
+      "I'll review your requirements and share practical ideas to help you move forward."
+    ]
+  },
+  "foot": {
+    "brand": "Hajid Digital Marketing",
+    "line": "Muhammed Hajid – Freelance Digital Marketer in Perinthalmanna, Malappuram.",
+    "tag": "Helping local businesses improve their online presence through SEO, Local SEO, Social Media Marketing, Google Ads and Website Development.",
+    "areas": "Perinthalmanna | Malappuram | Pattikkad | Chungam",
+    "copy": "© 2026 Hajid Digital Marketing. All rights reserved."
+  }
+}
