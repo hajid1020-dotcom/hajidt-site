@@ -1,1 +1,46 @@
-
+{
+  "services": [
+    {
+      "t": "Video Editing",
+      "d": "Reels, promos and brand videos that hold attention - cut, color and motion done with intent."
+    },
+    {
+      "t": "Photoshop & Design",
+      "d": "Posters, thumbnails and social creatives with a clean, bold look that fits your brand."
+    },
+    {
+      "t": "Website + SEO",
+      "d": "Fast, mobile-friendly websites with the on-page SEO basics done right, so people find you."
+    },
+    {
+      "t": "Social Media Marketing",
+      "d": "Content planning, design and posting rhythm for Instagram and Facebook that grows your page."
+    },
+    {
+      "t": "Digital Marketing",
+      "d": "The full picture: strategy, content and ads working together to bring your business real enquiries."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What services do you offer?",
+      "a": "Video editing, Photoshop and design, websites with SEO, social media marketing and complete digital marketing for local businesses."
+    },
+    {
+      "q": "How do we start working together?",
+      "a": "Message me on WhatsApp or email with what your business needs. I reply with a simple plan, timeline and price - no confusion."
+    },
+    {
+      "q": "Do you work with small local businesses?",
+      "a": "Yes, most of my work is with local shops and small businesses. Plans are sized to fit small budgets."
+    },
+    {
+      "q": "How long does a website take?",
+      "a": "A clean, mobile-friendly business site usually takes one to two weeks once I have your content and photos."
+    },
+    {
+      "q": "Can you handle my social media every month?",
+      "a": "Yes. Monthly plans cover content planning, design and posting, and I share what worked at the end of each month."
+    }
+  ]
+}
