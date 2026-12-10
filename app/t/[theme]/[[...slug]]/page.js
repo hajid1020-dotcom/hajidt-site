@@ -76,7 +76,7 @@ function Cta({ base }) {
   return (<section className="py-10"><div className="gl rise rounded-3xl p-8 text-center"><h2 className="text-3xl font-extrabold md:text-4xl">{CTA.h}</h2>{CTA.ps.map((x) => (<p key={x} className="mut mx-auto mt-3 max-w-2xl">{x}</p>))}<div className="mt-6 flex flex-wrap justify-center gap-3"><a className="btn" href={wa}>Chat on WhatsApp</a><Link className="gl rounded-full px-6 py-3 font-semibold" href={`${base}/services`}>View My Services</Link></div></div></section>);
 }
 function Works() {
-  return (<section className="py-10"><Head k={WORKS.k}>{WORKS.h}</Head><div className="grid gap-4 sm:grid-cols-2">{WORKS.items.map((w, i) => (<a key={w.t} href={w.href} target="_blank" rel="noreferrer" className={`gl card rise d${(i % 4) + 1} flex flex-col rounded-3xl p-6`}><span className="gt text-sm font-bold">{w.kind}</span><h3 className="mt-1 text-2xl font-extrabold">{w.t}</h3><p className="mut mt-2 text-sm">{w.d}</p><span className="gt mt-4 text-sm font-semibold">Visit &rarr;</span></a>))}</div></section>);
+  return (<section className="py-10"><Head k={WORKS.k}>{WORKS.h}</Head><div className="grid gap-4 sm:grid-cols-2">{WORKS.items.map((w, i) => (<div key={w.t} className={`gl card rise d${(i % 4) + 1} flex flex-col rounded-3xl p-6`}><span className="gt text-sm font-bold">{w.kind}</span><h3 className="mt-1 text-2xl font-extrabold">{w.t}</h3><p className="mut mt-2 text-sm">{w.d}</p></div>))}</div></section>);
 }
 
 function HomeBody({ base, faq }) {
